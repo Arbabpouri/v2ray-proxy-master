@@ -46,3 +46,26 @@ async def user_dashboard(event: Message):
                 buttons=buttons,
             )
             raise events.StopPropagation  
+
+
+async def get_vpn(event:Message) -> None:
+    async with async_translate(user_id=event.sender_id):
+        try:
+            await user_service.delete_user_cache(telegram_user_id=event.sender_id)
+            message = "Default Text"
+            buttons = None
+                
+            
+                
+        except Exception as e:
+            await user_service.delete_user_cache(telegram_user_id=event.sender_id)
+            message = _(Messages.ERROR_IN_PROCESSING)
+            buttons = None
+            logger.error("Error in get vpn handler.", exc_info=e)
+        finally:
+            await bot.send_message(
+                entity=event.chat_id,
+                message=message,
+                buttons=buttons,
+            )
+            raise events.StopPropagation  
