@@ -5,6 +5,7 @@ from app.bot.handlers.middleware import user_check
 from app.bot.handlers.others import back as back_handlers
 from app.bot.handlers.admin import dashboard as admin_dashboard
 from app.bot.keyboards import admin_panel as admin_panel_keyboards
+from app.bot.keyboards import user_panel as user_panel_keyboards
 from app.bot.handlers.client import dashboard as user_dashboard
 from app.bot.handlers.admin import (
     admin_management,
@@ -326,6 +327,22 @@ def register_all_handlers() -> None:
                 e,
                 buttons_texts=[
                     Commands.CMD_START,
+                    user_panel_keyboards.UserPanelKeyboard.Texts.CHANGE_OPERATOR,
+                ]
+            )
+        )
+    )
+    
+    bot.add_event_handler(
+        callback=user_dashboard.get_vpn, 
+        event=events.NewMessage(
+            incoming=True, 
+            func=lambda e: set_filter(
+                e,
+                buttons_texts=[
+                    user_panel_keyboards.UserPanelKeyboard.Texts.GET_PROXY,
+                    user_panel_keyboards.UserPanelKeyboard.Texts.GET_V2RAY,
+                    user_panel_keyboards.UserPanelKeyboard.Texts.GET_NAPSTERNET,
                 ]
             )
         )
