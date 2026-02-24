@@ -3,6 +3,7 @@ from app.core.i18n import _
 
 class ButtonsTexts:
     BACK_TO_ADMIN_PANEL = _("⬅️ Back to Admin Panel")
+    BACK_TO_USER_PANEL = _("⬅️ Back to User Panel")
 
 class Messages:
     ERROR_IN_PROCESSING = _("⚠️ An error occurred while processing your request. Please try again.")
@@ -19,4 +20,8 @@ class Messages:
         "and start your journey with us. ✨\n\n"
         "Use the buttons below to navigate and get started!"
     )
-    
+    CHANGE_OPERATOR = _(
+        "<b>📡 Choose SIM Operator</b>\n"
+        "Select your 📶 network to continue.\n"
+        "<b>👇 Continue</b>"
+    )
