@@ -1,10 +1,11 @@
 import shortuuid
 from datetime import datetime, timezone
 from typing import List
-from sqlalchemy import BigInteger, String, ForeignKey, Boolean, DateTime
+from sqlalchemy import BigInteger, String, ForeignKey, Boolean, DateTime, Enum as EnumType
 from sqlalchemy.sql import func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.infrastructure.db.sql import BaseModelSql
+from app.infrastructure.db.models.enum import OpratorsEnum
 from app.core.settings import settings
 
 
@@ -14,6 +15,7 @@ class UserSqlModel(BaseModelSql):
     balance: Mapped[int] = mapped_column(BigInteger, default=0, nullable=False)
     is_admin: Mapped[bool] = mapped_column(default=False, nullable=False)
     is_banned: Mapped[bool] = mapped_column(default=False, nullable=False)
+    operator: Mapped[OpratorsEnum] = mapped_column(EnumType(OpratorsEnum, name="oprator_enum"), nullable=False, index=True)
     channels_joind: Mapped[List["ChannelMemberShipSqlModel"]] = relationship(back_populates="telegram_user")
     language: Mapped[str] = mapped_column(String(length=10), nullable=False, default=settings.default_lang)
     referral_code: Mapped[str] = mapped_column(String(length=30), unique=True, nullable=False, default=lambda: shortuuid.uuid(pad_length=10))
@@ -26,6 +28,8 @@ class UserSqlModel(BaseModelSql):
         foreign_keys=[referred_by_telegram_user_id],
     )
     referrals: Mapped[List["UserSqlModel"]] = relationship("UserSqlModel", back_populates="referred_by")
+    
+    vpn_ratings: Mapped[List["VpnRatingSqlModel"]] = relationship("VpnRatingSqlModel")
     
     last_datetime_membership_check: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), 
@@ -43,3 +47,4 @@ class UserSqlModel(BaseModelSql):
 
 
 from app.infrastructure.db.models.sql.channel import ChannelMemberShipSqlModel
+from app.infrastructure.db.models.sql.vpn import VpnRatingSqlModel
