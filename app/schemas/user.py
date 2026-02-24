@@ -1,6 +1,7 @@
 from datetime import datetime
 from typing import Optional
 from app.schemas.base import DomainBase
+from app.infrastructure.db.models.enum import OperatorsEnum
 
 
 class UserModelDomain(DomainBase):
@@ -9,6 +10,7 @@ class UserModelDomain(DomainBase):
     is_admin: bool
     is_banned: bool
     language: str
+    operator: OperatorsEnum
     referral_code: Optional[str] = None
     referral_reward_given: Optional[bool] = None
     referred_by_telegram_user_id: Optional[int] = None
