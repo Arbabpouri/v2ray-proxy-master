@@ -5,9 +5,9 @@ from app.constants.text_common import Messages, ButtonsTexts
 from app.infrastructure.telegram.bot_client import bot
 from app.core.i18n import async_translate, _
 from app.services.user_service import user_service
-from app.services.channel_service import channel_service
 from app.bot.keyboards.commands import Commands
 from app.bot.keyboards import admin_panel as admin_panel_keyboards
+from app.bot.keyboards import user_panel as user_panel_keyboards
 from app.bot.keyboards.base import KeyboardCallbackBase, KeyboardTextBase
 from app.infrastructure.logging.logger import get_logger
 
@@ -15,7 +15,7 @@ from app.infrastructure.logging.logger import get_logger
 logger = get_logger(__file__)
 
 
-async def admin_back_handlers(event: Message):
+async def admin_back_handlers(event: Message) -> None:
     async with async_translate(user_id=event.sender_id):
         try:
             await user_service.delete_user_cache(telegram_user_id=event.sender_id)
@@ -83,18 +83,18 @@ async def admin_back_handlers(event: Message):
             raise events.StopPropagation  
         
 
-async def user_back_handlers(event: Message):
+async def user_back_handlers(event: Message) -> None:
     async with async_translate(user_id=event.sender_id):
         try:
             await user_service.delete_user_cache(telegram_user_id=event.sender_id)
         
             message = _("Hi, Welcome to this panel")
-            buttons = None
+            buttons = user_panel_keyboards.UserPanelKeyboard
             
             # Define a mapping of commands to their corresponding panel classes and texts, use _() for translation
             BACKS: Dict[str, Dict[str, str | Type[KeyboardTextBase | KeyboardCallbackBase] | None]] = {
                 Commands.CMD_START: {
-                    "class": None,
+                    "class": user_panel_keyboards.UserPanelKeyboard,
                     "text": _(
                         "<b>🔙 Back to Main Menu</b>\n\n"
                         "You are now back in the main menu."
@@ -113,7 +113,6 @@ async def user_back_handlers(event: Message):
         except Exception as e:
             await user_service.delete_user_cache(telegram_user_id=event.sender_id)
             message = _(Messages.ERROR_IN_PROCESSING)
-            buttons = None
             logger.error("Error in back handlers.", exc_info=e)
         finally:
             await bot.send_message(
@@ -124,3 +123,30 @@ async def user_back_handlers(event: Message):
             raise events.StopPropagation  
         
 
+async def back_from_change_operator(event: events.CallbackQuery.Event) -> None:
+    async with async_translate(user_id=event.sender_id):
+        try:
+            await user_service.delete_user_cache(telegram_user_id=event.sender_id)
+        
+            message = _("Hi, Welcome to this panel")
+            buttons = user_panel_keyboards.UserPanelKeyboard.buttons()
+            
+            parsed = user_panel_keyboards.ChangeOpratorKeyboard.parse_data(event.data)
+            if parsed and parsed[0] == user_panel_keyboards.ChangeOpratorKeyboard.Actions.BACK:
+                message = _("🔙 You have exited the operator change panel and returned to the main menu.")
+                await event.delete()
+                return
+            
+            message = _(Messages.INVALID_COMMAND)
+                
+        except Exception as e:
+            await user_service.delete_user_cache(telegram_user_id=event.sender_id)
+            message = _(Messages.ERROR_IN_PROCESSING)
+            logger.error("Error in back handlers.", exc_info=e)
+        finally:
+            await bot.send_message(
+                entity=event.chat_id,
+                message=message,
+                buttons=buttons,
+            )
+            raise events.StopPropagation  
