@@ -10,7 +10,7 @@ class UserModelDomain(DomainBase):
     is_admin: bool
     is_banned: bool
     language: str
-    operator: OperatorsEnum
+    operator: Optional[OperatorsEnum] = None
     referral_code: Optional[str] = None
     referral_reward_given: Optional[bool] = None
     referred_by_telegram_user_id: Optional[int] = None
