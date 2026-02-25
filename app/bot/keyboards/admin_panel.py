@@ -15,6 +15,7 @@ class AdminPanelKeyboard(KeyboardTextBase):
         USER_MANAGEMENT = _("👥 User Management")
         CHANNEL_MANAGEMENT = _("📢 Channel Management")
         BROADCAST_MESSAGE_PANEL = _("✉️ Broadcast Message")
+        VPN_MANAGMENT = _("📶 Vpn Managment")
         SETTINGS_MANAGEMENT = _("⚙️ Bot Settings")
 
     @classmethod
@@ -25,8 +26,11 @@ class AdminPanelKeyboard(KeyboardTextBase):
                 cls.text(_(cls.Texts.ADMIN_MANAGEMENT)),
                 cls.text(_(cls.Texts.USER_MANAGEMENT)),
             ],
-            [cls.text(_(cls.Texts.CHANNEL_MANAGEMENT))],
-            [cls.text(_(cls.Texts.BROADCAST_MESSAGE_PANEL))],
+            [cls.text(_(cls.Texts.CHANNEL_MANAGEMENT))]
+            [
+                cls.text(_(cls.Texts.VPN_MANAGMENT)),
+                cls.text(_(cls.Texts.BROADCAST_MESSAGE_PANEL))
+            ],
             [cls.text(_(cls.Texts.SETTINGS_MANAGEMENT))],
         ]
 
@@ -149,6 +153,26 @@ class ChannelManagementKeyboard(KeyboardCallbackBase):
         return buttons
 
 
+class VpnManagmentKeyboard(KeyboardTextBase):
+
+    class Texts:
+        VIEW = _("👀 View Vpn")
+        ADD = _("➕ Add Vpn")
+        REMOVE = _("➖ Remove Vpn")
+        BACK = ButtonsTexts.BACK_TO_ADMIN_PANEL
+
+    @classmethod
+    def buttons(cls) -> List[List[Button]]:
+        return [
+            [cls.text(_(cls.Texts.VIEW))],
+            [
+                cls.text(_(cls.Texts.ADD)),
+                cls.text(_(cls.Texts.REMOVE)),
+            ],
+            [cls.text(_(cls.Texts.BACK))],
+        ]
+
+
 class SettingsManagementKeyboard(KeyboardTextBase):
     
     class Texts:
@@ -232,5 +256,20 @@ class BackToChannelManagementKeyboard(KeyboardTextBase):
         return [
             [
                 cls.text(_(cls.Texts.BACK_TO_CHANNEL_MANAGEMENT)),
+            ]
+        ]
+
+
+class BackToVpnManagmentKeyboard(KeyboardTextBase):
+    
+    class Texts:
+        BACK_TO_VPN_MANAGEMENT = _("🔙 Back to Vpn Managment")
+
+    
+    @classmethod
+    def buttons(cls):
+        return [
+            [
+                cls.text(_(cls.Texts.BACK_TO_VPN_MANAGEMENT)),
             ]
         ]
