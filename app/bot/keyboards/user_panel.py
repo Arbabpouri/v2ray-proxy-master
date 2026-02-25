@@ -1,3 +1,4 @@
+from typing import Optional
 from pydantic import BaseModel
 from telethon import types, Button
 from app.constants.text_common import ButtonsTexts
@@ -64,7 +65,30 @@ class ChangeOpratorKeyboard(KeyboardCallbackBase):
         ]
 
 
-# class 
+class VpnServiceActionsKeyboard(KeyboardCallbackBase):
+    
+    prefix: str = "vr"
+    
+    class Actions:
+        ACTIVATE : str = "activate"
+        DEACTIVATE : str = "deactivate"
+        NEXT_SERVICE : str = "next"
+    
+    class Kwargs(BaseModel):
+        vid: Optional[int] = None
+        vt: Optional[str] = None
+    
+    @classmethod
+    def buttons(cls, vpn_id: int, vpn_type: str):
+        return [
+            [
+                cls.inline(text=_("✅ Yes, Connected"), action=cls.Actions.ACTIVATE, kwargs=cls.Kwargs(vid=vpn_id)),
+                cls.inline(text=_("❌ No, Not Connected"), action=cls.Actions.DEACTIVATE, kwargs=cls.Kwargs(vid=vpn_id)),
+            ],
+            [
+                cls.inline(text=_("Next Service ⏭"), action=cls.Actions.NEXT_SERVICE , kwargs=cls.Kwargs(vt=vpn_type)),
+            ]
+        ]
 
 
 class ChannelMembership(KeyboardCallbackBase):
