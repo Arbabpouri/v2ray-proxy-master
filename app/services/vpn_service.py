@@ -23,7 +23,7 @@ class _VpnService(DbServiceBase):
             message_id=int(message_id)
         )
     
-    async def get_vpn(self, id: int | str) -> VpnModelDomain | None:
+    async def get_vpn(self, id: int) -> VpnModelDomain | None:
         return await self._db_repo.get_by_id(id=id)
     
     async def add_vpn(
