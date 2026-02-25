@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 from typing import Optional, AsyncGenerator
+from app.infrastructure.db.models.enum import OperatorsEnum
 from app.services.base import DbServiceBase
 from app.repositories.db.user_repo import UserSqlRepo
 from app.repositories.fsm.user_cach_repo import UserCacheRepo
@@ -57,6 +58,7 @@ class _UserService(DbServiceBase):
         is_admin: Optional[bool] = False,
         is_banned: Optional[bool] = False,
         language: Optional[str] = settings.default_lang,
+        operator: Optional[OperatorsEnum] = None,
         referred_by: Optional[int] = None,
         referral_reward_given: Optional[bool] = None,
     ) -> UserModelDomain | None:
@@ -69,6 +71,7 @@ class _UserService(DbServiceBase):
                 is_admin=is_admin,
                 is_banned=is_banned,
                 language=language,
+                operator=operator,
                 referred_by=referred_by,
                 referral_reward_given=referral_reward_given,
             )
@@ -83,6 +86,7 @@ class _UserService(DbServiceBase):
         is_admin: Optional[bool] = None,
         is_banned: Optional[bool] = None,
         language: Optional[str] = None,
+        operator: Optional[OperatorsEnum] = None,
         referral_reward_given: Optional[bool] = None,
         last_datetime_membership_check: Optional[datetime] = None,
     ) -> UserModelDomain | None:
@@ -99,6 +103,7 @@ class _UserService(DbServiceBase):
             is_admin=existing_user.is_admin if is_admin is None else is_admin,
             is_banned=existing_user.is_banned if is_banned is None else is_banned,
             language=existing_user.language if language is None else language,
+            operator=existing_user.operator if operator is None else operator,
             referral_reward_given=existing_user.referral_reward_given if referral_reward_given is None else referral_reward_given,
             last_datetime_membership_check=existing_user.last_datetime_membership_check if last_datetime_membership_check is None else last_datetime_membership_check
         )
