@@ -65,6 +65,14 @@ async def admin_dashboard(event: Message) -> None:
                         "Configure bot settings, preferences, and other options to customize your experience. 🛠"
                     ),
                 },
+                _(admin_panel_keyboards.AdminPanelKeyboard.Texts.VPN_MANAGMENT): {
+                    "class": admin_panel_keyboards.VpnManagmentKeyboard,
+                    "text": _(
+                        "<b>🌐 VPN Management Panel</b>\n\n"
+                        "Manage VPN services, operators, connection statistics, and user access.\n"
+                        "Monitor performance and control service availability from here. 🔐🚀"
+                    ),
+                },
             }
 
             message = "Default Text"
