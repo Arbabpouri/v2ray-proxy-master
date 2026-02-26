@@ -4,6 +4,8 @@ from app.core.i18n import _
 class ButtonsTexts:
     BACK_TO_ADMIN_PANEL = _("⬅️ Back to Admin Panel")
     BACK_TO_USER_PANEL = _("⬅️ Back to User Panel")
+    YES = _("✅ Yes")
+    NO = _("❌ No")
 
 class Messages:
     ERROR_IN_PROCESSING = _("⚠️ An error occurred while processing your request. Please try again.")
@@ -25,3 +27,5 @@ class Messages:
         "Select your 📶 network to continue.\n"
         "<b>👇 Continue</b>"
     )
+    INVALID_VPN_ID = _("⚠️ No vpn found with ID <b>%(vpn_id)d</b>.")
+    ARE_YOU_SURE = _("🙄 Are you sure ???")
