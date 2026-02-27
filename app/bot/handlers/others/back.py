@@ -53,6 +53,13 @@ async def admin_back_handlers(event: Message) -> None:
                         "You are now back in the User Management panel. View and manage your users here."
                     ),
                 },
+                _(admin_panel_keyboards.BackToVpnManagmentKeyboard.Texts.BACK_TO_VPN_MANAGEMENT): {
+                    "class": admin_panel_keyboards.VpnManagmentKeyboard,
+                    "text": _(
+                        "<b>📶 Back to Vpn Management</b>\n\n"
+                        "You are now back in the Vpn Management panel. View and manage your vpns here."
+                    )  
+                },
                 _(ButtonsTexts.BACK_TO_ADMIN_PANEL): {
                     "class": admin_panel_keyboards.AdminPanelKeyboard,
                     "text": _(
