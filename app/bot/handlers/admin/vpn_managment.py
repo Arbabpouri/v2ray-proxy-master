@@ -308,7 +308,7 @@ async def get_vpn_type_for_add_vpn(event: Message) -> None:
             raise events.StopPropagation
 
 
-async def get_vpn_type_for_add_vpn(event: Message) -> None:
+async def get_vpn_for_add_vpn(event: Message) -> None:
     async with async_translate(user_id=event.sender_id):
         try:
             
