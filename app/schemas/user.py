@@ -21,5 +21,5 @@ class UserModelDomain(DomainBase):
 class UserCacheDomain(DomainBase):
     state: int
     target: int | str | None = None
-
-# from app.schemas.channel import ChannelMemberShipModelDomain
+    operator_name: Optional[str] = None
+    vpn_type_name: Optional[str] = None
