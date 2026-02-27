@@ -32,7 +32,7 @@ class UserPanelKeyboard(KeyboardTextBase):
         ]
 
 
-class ChangeOpratorKeyboard(KeyboardCallbackBase):
+class ChangeOperatorKeyboard(KeyboardCallbackBase):
     
     prefix: str = "changeOp"  # change operator
     
