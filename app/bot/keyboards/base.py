@@ -87,11 +87,17 @@ class KeyboardCallbackBase(_KeyboardBase, abc.ABC):
 
         for item in parts[2:]:
             k, v = item.split(_CALLBACK_KV_SEP)
+            v = v.strip()
+            if v.isdigit():
+                v = int(v)
+            elif v.lower() == 'none':
+                v = None
             payload[k] = v
         
         try:
             payload = cls.Kwargs.model_validate(payload) if payload else None
-        except ValidationError:
+        except ValidationError as e:
+            print(e)
             return None
 
         return action, payload
