@@ -29,7 +29,7 @@ async def user_dashboard(event: Message) -> None:
                     "text": _(Messages.START_TEXT),
                 },
                 _(user_panel_keyboards.UserPanelKeyboard.Texts.CHANGE_OPERATOR): {
-                    "class": user_panel_keyboards.ChangeOpratorKeyboard,
+                    "class": user_panel_keyboards.ChangeOperatorKeyboard,
                     "text": _(Messages.CHANGE_OPERATOR),
                 },
             }
@@ -64,7 +64,7 @@ async def change_operator(event: events.CallbackQuery.Event)-> None:
             await user_service.delete_user_cache(
                 telegram_user_id=event.sender_id
             )
-            data_parsed = user_panel_keyboards.ChangeOpratorKeyboard.parse_data(data=event.data)
+            data_parsed = user_panel_keyboards.ChangeOperatorKeyboard.parse_data(data=event.data)
             
             if not data_parsed:
                 message = _(Messages.INVALID_COMMAND)
@@ -72,10 +72,10 @@ async def change_operator(event: events.CallbackQuery.Event)-> None:
                 return
             
             action, payload = data_parsed
-            payload: user_panel_keyboards.ChangeOpratorKeyboard.Kwargs
+            payload: user_panel_keyboards.ChangeOperatorKeyboard.Kwargs
             
             if (
-                action == user_panel_keyboards.ChangeOpratorKeyboard.Actions.CHANGE and 
+                action == user_panel_keyboards.ChangeOperatorKeyboard.Actions.CHANGE and 
                 payload and 
                 payload.opname and
                 payload.opname in OperatorsEnum.__members__.keys(),
@@ -85,9 +85,9 @@ async def change_operator(event: events.CallbackQuery.Event)-> None:
                     operator=OperatorsEnum.__members__.get(payload.opname)
                 )
                 if updated:
-                    message = _()
+                    message = _("✅ You Operator updated to: %(operator)s") % {"operator": updated.operator.value}
                 else:
-                    message = _()
+                    message = _(Messages.ERROR_IN_PROCESSING)
                 
                 await event.delete()
                 return
