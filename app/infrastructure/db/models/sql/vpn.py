@@ -17,7 +17,7 @@ class VpnSqlModel(BaseModelSql):
         index=True,
     )
     
-    oprator: Mapped[OperatorsEnum] = mapped_column(
+    operator: Mapped[OperatorsEnum] = mapped_column(
         EnumType(OperatorsEnum),
         nullable=False,
         index=True
