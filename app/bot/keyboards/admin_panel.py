@@ -304,11 +304,12 @@ class GetOperatorForAddVpnKeyboard(KeyboardTextBase):
     
     @classmethod
     def buttons(cls, row_size: Optional[int] = 2):
-        operators = OperatorsEnum.__members__.values()
-        all_buttons = [cls.text(text=operator) for operator in operators]
-        buttons = [all_buttons[i:i+row_size] for i in range(0, len(operators), row_size)]
+        all_buttons = [cls.text(text=operator.value) for operator in OperatorsEnum]
+        buttons = [all_buttons[i:i+row_size] for i in range(0, len(all_buttons), row_size)]
         buttons.append(
-            cls.text(text=BackToVpnManagmentKeyboard.Texts.BACK_TO_VPN_MANAGEMENT)
+            [
+                cls.text(text=BackToVpnManagmentKeyboard.Texts.BACK_TO_VPN_MANAGEMENT),
+            ]
         )
         return buttons
 
@@ -320,10 +321,11 @@ class GetVpnTypeForAddVpnKeyboard(KeyboardTextBase):
     
     @classmethod
     def buttons(cls, row_size: Optional[int] = 2):
-        vpn_types = VpnTypeEnum.__members__.values()
-        all_buttons = [cls.text(text=vpn_type) for vpn_type in vpn_types]
-        buttons = [all_buttons[i:i+row_size] for i in range(0, len(vpn_types), row_size)]
+        all_buttons = [cls.text(text=vpn_type.value) for vpn_type in VpnTypeEnum]
+        buttons = [all_buttons[i:i+row_size] for i in range(0, len(all_buttons), row_size)]
         buttons.append(
-            cls.text(text=BackToVpnManagmentKeyboard.Texts.BACK_TO_VPN_MANAGEMENT)
+            [
+                cls.text(text=BackToVpnManagmentKeyboard.Texts.BACK_TO_VPN_MANAGEMENT),
+            ]
         )
         return buttons
