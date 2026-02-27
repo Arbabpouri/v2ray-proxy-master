@@ -138,8 +138,8 @@ async def back_from_change_operator(event: events.CallbackQuery.Event) -> None:
             message = _("Hi, Welcome to this panel")
             buttons = user_panel_keyboards.UserPanelKeyboard.buttons()
             
-            parsed = user_panel_keyboards.ChangeOpratorKeyboard.parse_data(event.data)
-            if parsed and parsed[0] == user_panel_keyboards.ChangeOpratorKeyboard.Actions.BACK:
+            parsed = user_panel_keyboards.ChangeOperatorKeyboard.parse_data(event.data)
+            if parsed and parsed[0] == user_panel_keyboards.ChangeOperatorKeyboard.Actions.BACK:
                 message = _("🔙 You have exited the operator change panel and returned to the main menu.")
                 await event.delete()
                 return
