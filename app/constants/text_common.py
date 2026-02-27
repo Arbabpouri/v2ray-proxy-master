@@ -27,5 +27,5 @@ class Messages:
         "Select your 📶 network to continue.\n"
         "<b>👇 Continue</b>"
     )
-    INVALID_VPN_ID = _("⚠️ No vpn found with ID <b>%(vpn_id)d</b>.")
+    INVALID_VPN_ID = _("⚠️ No vpn found with ID <b>%(vpn_id)s</b>.")
     ARE_YOU_SURE = _("🙄 Are you sure ???")
