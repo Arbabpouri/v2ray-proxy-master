@@ -34,7 +34,7 @@ class UserPanelKeyboard(KeyboardTextBase):
 
 class ChangeOpratorKeyboard(KeyboardCallbackBase):
     
-    prefix: str = "co"  # change operator
+    prefix: str = "changeOp"  # change operator
     
     class Actions:
         CHANGE: str = "ch"  # change
@@ -57,12 +57,12 @@ class ChangeOpratorKeyboard(KeyboardCallbackBase):
         ]
         
         buttons = [all_buttons[i:i+row_size] for i in range(0, len(all_buttons), row_size)]
-        buttons.append[
-            cls.inline(
-                text=_(ButtonsTexts.BACK_TO_USER_PANEL),
-                action=cls.Actions.BACK,
-            )
-        ]
+        buttons.append(
+            [
+                cls.inline(text=_(ButtonsTexts.BACK_TO_USER_PANEL), action=cls.Actions.BACK,)
+            ]
+        )
+        return buttons
 
 
 class VpnServiceActionsKeyboard(KeyboardCallbackBase):
