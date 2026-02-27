@@ -52,7 +52,7 @@ async def get_vpn(event: Message | events.CallbackQuery.Event) -> None:
                 if (
                     action != user_panel_keyboards.VpnServiceActionsKeyboard.Actions.NEXT_SERVICE or
                     not payloads or
-                    not isinstance(payloads.vt, VpnTypeEnum)
+                    not VpnTypeEnum._member_map_.get(payloads.vt)
                 ):
                     message = _(Messages.INVALID_COMMAND)
                     await event.delete()
@@ -78,7 +78,7 @@ async def get_vpn(event: Message | events.CallbackQuery.Event) -> None:
             
             elif not user_exist.operator:
                 message = _(Messages.CHANGE_OPERATOR)
-                buttons = user_panel_keyboards.ChangeOpratorKeyboard.buttons()
+                buttons = user_panel_keyboards.ChangeOperatorKeyboard.buttons()
                 return
             
             vpn_info = await vpn_service.get_random_vpn(
@@ -108,10 +108,13 @@ async def get_vpn(event: Message | events.CallbackQuery.Event) -> None:
                 )
                 return
             
-            vpn_rating_total = await vpn_rating_service.get_records_count()
+            vpn_rating_total = await vpn_rating_service.get_records_count(vpn_id=vpn_info.id)
             
             if vpn_rating_total > 10:
-                vpn_rating_is_connected: int = await vpn_rating_service.get_records_count(is_connected=True)
+                vpn_rating_is_connected: int = await vpn_rating_service.get_records_count(
+                    vpn_id=vpn_info.id,
+                    is_connected=True
+                )
                 rating = int(vpn_rating_is_connected / vpn_rating_total * 100)
                 rating_message = _("📶 Connection Rating: %(rating)d") % {"rating": rating}
             else:
