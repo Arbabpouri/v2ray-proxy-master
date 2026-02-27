@@ -22,3 +22,9 @@ class States(IntEnum):
     FORWARD_TO_ALL_GET_MESSAGE = auto()
     CHANGE_START_BONUS = auto()
     CHANGE_REFERRAL_BONUS = auto()
+    GET_VPN_OPERATOR_FOR_ADD = auto()
+    GET_VPN_TYPE_FOR_ADD = auto()
+    GET_VPN_FOR_ADD = auto()
+    GET_VPN_ID_FOR_VIEW = auto()
+    GET_VPN_ID_FOR_DELETE = auto()
+    
