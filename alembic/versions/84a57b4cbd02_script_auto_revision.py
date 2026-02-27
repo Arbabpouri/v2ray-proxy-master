@@ -1,8 +1,8 @@
 """script_auto_revision
 
-Revision ID: 87dba5bce250
+Revision ID: 84a57b4cbd02
 Revises: 
-Create Date: 2026-02-27 12:35:59.172916
+Create Date: 2026-02-27 13:47:04.540243
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '87dba5bce250'
+revision: str = '84a57b4cbd02'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -41,7 +41,7 @@ def upgrade() -> None:
     sa.Column('balance', sa.BigInteger(), nullable=False),
     sa.Column('is_admin', sa.Boolean(), nullable=False),
     sa.Column('is_banned', sa.Boolean(), nullable=False),
-    sa.Column('operator', sa.Enum('HAMRAH_AVVAL', 'IRANCELL', 'SAMANTEL', 'RIGHTEL', 'SHATEL', 'MOKHABERAT', name='operator'), nullable=False),
+    sa.Column('operator', sa.Enum('HAMRAH_AVVAL', 'IRANCELL', 'SAMANTEL', 'RIGHTEL', 'SHATEL', 'MOKHABERAT', name='operator'), nullable=True),
     sa.Column('language', sa.String(length=10), nullable=False),
     sa.Column('referral_code', sa.String(length=30), nullable=False),
     sa.Column('referral_reward_given', sa.Boolean(), nullable=True),
@@ -57,7 +57,7 @@ def upgrade() -> None:
     op.create_index(op.f('ix_users_operator'), 'users', ['operator'], unique=False)
     op.create_table('vpns',
     sa.Column('vpn_type', sa.Enum('PROXY', 'V2RAY', 'NAPSTERNET', name='vpn_type'), nullable=False),
-    sa.Column('oprator', sa.Enum('HAMRAH_AVVAL', 'IRANCELL', 'SAMANTEL', 'RIGHTEL', 'SHATEL', 'MOKHABERAT', name='operatorsenum'), nullable=False),
+    sa.Column('operator', sa.Enum('HAMRAH_AVVAL', 'IRANCELL', 'SAMANTEL', 'RIGHTEL', 'SHATEL', 'MOKHABERAT', name='operatorsenum'), nullable=False),
     sa.Column('chat_id', sa.BigInteger(), nullable=False),
     sa.Column('message_id', sa.BigInteger(), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
@@ -65,7 +65,7 @@ def upgrade() -> None:
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('chat_id', 'message_id', name='uq_vpn_chat_message')
     )
-    op.create_index(op.f('ix_vpns_oprator'), 'vpns', ['oprator'], unique=False)
+    op.create_index(op.f('ix_vpns_operator'), 'vpns', ['operator'], unique=False)
     op.create_index(op.f('ix_vpns_vpn_type'), 'vpns', ['vpn_type'], unique=False)
     op.create_table('channel_memberships',
     sa.Column('telegram_user_id', sa.BigInteger(), nullable=False),
@@ -99,7 +99,7 @@ def downgrade() -> None:
     op.drop_table('vpn_ratings')
     op.drop_table('channel_memberships')
     op.drop_index(op.f('ix_vpns_vpn_type'), table_name='vpns')
-    op.drop_index(op.f('ix_vpns_oprator'), table_name='vpns')
+    op.drop_index(op.f('ix_vpns_operator'), table_name='vpns')
     op.drop_table('vpns')
     op.drop_index(op.f('ix_users_operator'), table_name='users')
     op.drop_table('users')
