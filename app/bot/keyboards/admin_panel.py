@@ -1,10 +1,11 @@
 from pydantic import BaseModel
-from typing import List
+from typing import List, Optional
 from telethon import Button
 from app.core.i18n import _
 from app.bot.keyboards.base import KeyboardTextBase, KeyboardCallbackBase
 from app.constants.text_common import ButtonsTexts
 from app.schemas.channel import ChannelModelDomain
+from app.infrastructure.db.models.enum import OperatorsEnum, VpnTypeEnum
 
 
 class AdminPanelKeyboard(KeyboardTextBase):
@@ -273,3 +274,54 @@ class BackToVpnManagmentKeyboard(KeyboardTextBase):
                 cls.text(_(cls.Texts.BACK_TO_VPN_MANAGEMENT)),
             ]
         ]
+
+
+class DeleteVpnKeyboard(KeyboardCallbackBase):
+    
+    class Actions:
+        YES: str = "yes"
+        NO: str = "no"
+    
+    class Kwargs(BaseModel):
+        vid: int
+    
+    @classmethod
+    def buttons(cls, vpn_id: int):
+        return [
+            [
+                cls.inline(text=_(ButtonsTexts.YES), action=cls.Actions.YES, kwargs=cls.Kwargs(vid=vpn_id)),
+                cls.inline(text=_(ButtonsTexts.NO), action=cls.Actions.NO, kwargs=cls.Kwargs(vid=vpn_id)),
+            ]
+        ]
+
+
+class GetOperatorForAddVpnKeyboard(KeyboardTextBase):
+    
+    class Texts:
+        pass
+    
+    @classmethod
+    def buttons(cls, row_size: Optional[int] = 2):
+        operators = OperatorsEnum.__members__.values()
+        all_buttons = [cls.text(text=operator) for operator in operators]
+        buttons = [all_buttons[i:i+row_size] for i in range(0, len(operators), row_size)]
+        buttons.append(
+            cls.text(text=BackToVpnManagmentKeyboard.Texts.BACK_TO_VPN_MANAGEMENT)
+        )
+        return buttons
+
+
+class GetVpnTypeForAddVpnKeyboard(KeyboardTextBase):
+    
+    class Texts:
+        pass
+    
+    @classmethod
+    def buttons(cls, row_size: Optional[int] = 2):
+        vpn_types = VpnTypeEnum.__members__.values()
+        all_buttons = [cls.text(text=vpn_type) for vpn_type in vpn_types]
+        buttons = [all_buttons[i:i+row_size] for i in range(0, len(vpn_types), row_size)]
+        buttons.append(
+            cls.text(text=BackToVpnManagmentKeyboard.Texts.BACK_TO_VPN_MANAGEMENT)
+        )
+        return buttons
