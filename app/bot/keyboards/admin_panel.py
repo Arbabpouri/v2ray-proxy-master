@@ -27,10 +27,10 @@ class AdminPanelKeyboard(KeyboardTextBase):
                 cls.text(_(cls.Texts.ADMIN_MANAGEMENT)),
                 cls.text(_(cls.Texts.USER_MANAGEMENT)),
             ],
-            [cls.text(_(cls.Texts.CHANNEL_MANAGEMENT))]
+            [cls.text(_(cls.Texts.CHANNEL_MANAGEMENT))],
             [
                 cls.text(_(cls.Texts.VPN_MANAGMENT)),
-                cls.text(_(cls.Texts.BROADCAST_MESSAGE_PANEL))
+                cls.text(_(cls.Texts.BROADCAST_MESSAGE_PANEL)),
             ],
             [cls.text(_(cls.Texts.SETTINGS_MANAGEMENT))],
         ]
