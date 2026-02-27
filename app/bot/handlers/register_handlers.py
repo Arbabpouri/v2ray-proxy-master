@@ -362,8 +362,7 @@ def register_all_handlers() -> None:
     
     bot.add_event_handler(
         callback=vpn_managment.delete_vpn,
-        event=events.NewMessage(
-            incoming=True,
+        event=events.CallbackQuery(
             func=lambda e: set_filter(
                 e,
                 is_admin=True,
