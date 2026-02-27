@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-02-20 15:44+0330\n"
+"POT-Creation-Date: 2026-02-27 14:52+0330\n"
 "PO-Revision-Date: 2026-02-20 15:46+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -18,7 +18,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app/bot/handlers/admin/admin_management.py:34
+#: app/bot/handlers/admin/admin_management.py:38
+msgid "👤 There are currently no administrators available to display or manage."
+msgstr "👤 در حال حاضر هیچ ادمینی برای نمایش یا مدیریت وجود ندارد."
+
+#: app/bot/handlers/admin/admin_management.py:46
 #, python-format
 msgid ""
 "📋 <b>Admin Users</b>\n"
@@ -26,17 +30,24 @@ msgid ""
 "Here is the list of admins:\n"
 "\n"
 "%(admin_ids)s\n"
-"--------------------------"
 msgstr ""
+"📋 <b>کاربران ادمین</b>\n"
+"\n"
+"لیست ادمین‌ها به شرح زیر است:\n"
+"\n"
+"%(admin_ids)s\n"
 
-#: app/bot/handlers/admin/admin_management.py:44
+#: app/bot/handlers/admin/admin_management.py:55
 msgid ""
 "➕ <b>Add a New Admin</b>\n"
 "\n"
 "Please enter the Telegram ID of the user 📝"
 msgstr ""
+"➕ <b>افزودن ادمین جدید</b>\n"
+"\n"
+"لطفاً شناسه تلگرامی کاربر را وارد کنید 📝"
 
-#: app/bot/handlers/admin/admin_management.py:56
+#: app/bot/handlers/admin/admin_management.py:67
 #, python-format
 msgid ""
 "❌ <b>Remove Admins</b>\n"
@@ -44,70 +55,123 @@ msgid ""
 "Please select from the following IDs:\n"
 "\n"
 "%(admin_ids)s\n"
-"--------------------------"
 msgstr ""
+"❌ <b>حذف ادمین‌ها</b>\n"
+"\n"
+"لطفاً از بین شناسه‌های زیر انتخاب کنید:\n"
+"\n"
+"%(admin_ids)s\n"
 
-#: app/bot/handlers/admin/admin_management.py:105
+#: app/bot/handlers/admin/admin_management.py:121
 msgid "❌ You do not have permission to manage admins."
-msgstr ""
+msgstr "❌ شما مجوز مدیریت ادمین‌ها را ندارید."
 
-#: app/bot/handlers/admin/admin_management.py:113
+#: app/bot/handlers/admin/admin_management.py:130
+msgid "⚠ You cannot add yourself to management."
+msgstr "⚠ شما نمی‌توانید خود را به مدیریت اضافه کنید."
+
+#: app/bot/handlers/admin/admin_management.py:135
 #, python-format
-msgid "⚠️ User with ID <b>%(user_id)d</b> already exists."
-msgstr ""
-
-#: app/bot/handlers/admin/admin_management.py:123
-#, python-format
-msgid "✅ Admin added successfully! User ID: <b>%(user_id)d</b>"
-msgstr ""
-
-#: app/bot/handlers/admin/admin_management.py:127
-msgid "❌ Failed to add admin. Please try again."
-msgstr ""
-
-#: app/bot/handlers/admin/admin_management.py:142
-#, python-format
-msgid "✅ Admin removed successfully! User ID: <b>%(user_id)d</b>"
-msgstr ""
+msgid "⚠️ User with ID <b>%(user_id)d</b> is already an administrator."
+msgstr "⚠️ کاربر با شناسه <b>%(user_id)d</b> از قبل ادمین است."
 
 #: app/bot/handlers/admin/admin_management.py:145
+#, python-format
+msgid "✅ Admin added successfully! User ID: <b>%(user_id)d</b>"
+msgstr "✅ ادمین با موفقیت اضافه شد! شناسه کاربر: <b>%(user_id)d</b>"
+
+#: app/bot/handlers/admin/admin_management.py:149
+msgid "❌ Failed to add admin. Please try again."
+msgstr "❌ افزودن ادمین ناموفق بود. لطفاً دوباره تلاش کنید."
+
+#: app/bot/handlers/admin/admin_management.py:156
+msgid "⚠ You cannot remove yourself from management."
+msgstr "⚠ شما نمی‌توانید خود را از مدیریت حذف کنید."
+
+#: app/bot/handlers/admin/admin_management.py:162
+msgid "❌ You can't remove owner"
+msgstr "❌ شما نمی‌توانید مالک را حذف کنید"
+
+#: app/bot/handlers/admin/admin_management.py:167
+msgid "❌ This user is not an admin."
+msgstr "❌ این کاربر ادمین نیست."
+
+#: app/bot/handlers/admin/admin_management.py:177
+#, python-format
+msgid "✅ Admin removed successfully! User ID: <b>%(user_id)d</b>"
+msgstr "✅ ادمین با موفقیت حذف شد! شناسه کاربر: <b>%(user_id)d</b>"
+
+#: app/bot/handlers/admin/admin_management.py:180
 msgid "❌ Failed to remove admin. Please try again."
+msgstr "❌ حذف ادمین ناموفق بود. لطفاً دوباره تلاش کنید."
+
+#: app/bot/handlers/admin/bot_stats.py:46
+#, python-format
+msgid ""
+"📊 <b>Dashboard Statistics</b>\n"
+"\n"
+"👥 <b>Total Users:</b> %(users_num)s\n"
+"📅 <b>Users Today:</b> %(users_today)s\n"
+"📆 <b>Users Last 7 Days:</b> %(users_week)s\n"
+"🗓 <b>Users Last 30 Days:</b> %(users_month)s\n"
+"\n"
+"👑 <b>Admins:</b> %(admins)s\n"
+"🚫 <b>Banned Users:</b> %(banned)s\n"
+"📢 <b>Channels:</b> %(channels)s\n"
 msgstr ""
+"📊 <b>آمار داشبورد</b>\n"
+"\n"
+"👥 <b>کل کاربران:</b> %(users_num)s\n"
+"📅 <b>کاربران امروز:</b> %(users_today)s\n"
+"📆 <b>کاربران ۷ روز اخیر:</b> %(users_week)s\n"
+"🗓 <b>کاربران ۳۰ روز اخیر:</b> %(users_month)s\n"
+"\n"
+"👑 <b>ادمین‌ها:</b> %(admins)s\n"
+"🚫 <b>کاربران مسدود شده:</b> %(banned)s\n"
+"📢 <b>کانال‌ها:</b> %(channels)s\n"
 
 #: app/bot/handlers/admin/broadcast_message_panel.py:31
 msgid "✅ Please enter the Telegram ID of the user you want to send message 📨."
-msgstr ""
+msgstr "✅ لطفاً شناسه تلگرامی کاربری را که می‌خواهید پیام ارسال کنید وارد نمایید 📨."
 
 #: app/bot/handlers/admin/broadcast_message_panel.py:155
 msgid "📬 Your message has been queued for sending ... ."
-msgstr ""
+msgstr "📬 پیام شما در صف ارسال قرار گرفت ... ."
 
 #: app/bot/handlers/admin/channel_management.py:24
 msgid ""
 "⚠ Please first make the bot a channel admin, then forward a message from "
 "the channel to the bot."
 msgstr ""
+"⚠ لطفاً ابتدا ربات را ادمین کانال کنید، سپس یک پیام را از کانال به ربات "
+"فوروارد نمایید."
 
 #: app/bot/handlers/admin/channel_management.py:65
+msgid "⛔ This channel already exis."
+msgstr "⛔ این کانال از قبل وجود دارد."
+
+#: app/bot/handlers/admin/channel_management.py:80
 #, python-format
 msgid "✅ Channel <code>%(channel_name)s</code> Added Successfully."
-msgstr ""
+msgstr "✅ کانال <code>%(channel_name)s</code> با موفقیت اضافه شد."
 
-#: app/bot/handlers/admin/channel_management.py:71
+#: app/bot/handlers/admin/channel_management.py:86
 msgid ""
 "⚠️ Failed to add channel. Please make sure the bot is an admin in the "
 "channel and try again."
 msgstr ""
+"⚠️ افزودن کانال ناموفق بود. لطفاً مطمئن شوید ربات در کانال ادمین است و دوباره "
+"تلاش کنید."
 
-#: app/bot/handlers/admin/channel_management.py:110
+#: app/bot/handlers/admin/channel_management.py:127
 #, python-format
 msgid "✅ Channel <code>%(channel_id)d</code> Deleted Successfully."
-msgstr ""
+msgstr "✅ کانال <code>%(channel_id)d</code> با موفقیت حذف شد."
 
-#: app/bot/handlers/admin/channel_management.py:113
+#: app/bot/handlers/admin/channel_management.py:130
 #, python-format
 msgid "⚠️ Failed to delete channel <code>%(channel_id)d</code>."
-msgstr ""
+msgstr "⚠️ حذف کانال <code>%(channel_id)d</code> ناموفق بود."
 
 #: app/bot/handlers/admin/dashboard.py:28
 msgid ""
@@ -116,6 +180,10 @@ msgid ""
 "This is your <i>Main Dashboard</i>.\n"
 "Manage your channels, users, and broadcast messages all from here. 🚀"
 msgstr ""
+"<b>👋 خوش آمدید ادمین!</b>\n"
+"\n"
+"این <i>داشبورد اصلی</i> شماست.\n"
+"کانال‌ها، کاربران و پیام‌های همگانی خود را از اینجا مدیریت کنید. 🚀"
 
 #: app/bot/handlers/admin/dashboard.py:36
 msgid ""
@@ -123,6 +191,9 @@ msgid ""
 "\n"
 "Here you can add or remove admins, and control access permissions. 🔑"
 msgstr ""
+"<b>🛠 پنل مدیریت ادمین‌ها</b>\n"
+"\n"
+"در اینجا می‌توانید ادمین‌ها را اضافه یا حذف کنید و دسترسی‌ها را کنترل نمایید. 🔑"
 
 #: app/bot/handlers/admin/dashboard.py:43
 msgid ""
@@ -130,6 +201,9 @@ msgid ""
 "\n"
 "View, manage, or block users. Keep your community safe and organized. ✅"
 msgstr ""
+"<b>👥 پنل مدیریت کاربران</b>\n"
+"\n"
+"کاربران را مشاهده، مدیریت یا مسدود کنید. جامعه خود را ایمن و منظم نگه دارید. ✅"
 
 #: app/bot/handlers/admin/dashboard.py:50
 msgid ""
@@ -138,6 +212,9 @@ msgid ""
 "Send messages to all users or target groups. Reach your audience "
 "instantly! ✉️"
 msgstr ""
+"<b>📢 پنل ارسال همگانی</b>\n"
+"\n"
+"به همه کاربران یا گروه‌های هدف پیام ارسال کنید. فوراً به مخاطبان خود برسید! ✉️"
 
 #: app/bot/handlers/admin/dashboard.py:57
 msgid ""
@@ -145,6 +222,9 @@ msgid ""
 "\n"
 "Manage channels, posts, and permissions. Keep your content organized. 📝"
 msgstr ""
+"<b>📺 پنل مدیریت کانال‌ها</b>\n"
+"\n"
+"کانال‌ها، پست‌ها و مجوزها را مدیریت کنید. محتوای خود را سازماندهی کنید. 📝"
 
 #: app/bot/handlers/admin/dashboard.py:64
 msgid ""
@@ -153,58 +233,73 @@ msgid ""
 "Configure bot settings, preferences, and other options to customize your "
 "experience. 🛠"
 msgstr ""
+"<b>⚙️ پنل تنظیمات</b>\n"
+"\n"
+"تنظیمات ربات، اولویت‌ها و سایر گزینه‌ها را برای شخصی‌سازی تجربه خود پیکربندی کنید. 🛠"
+
+#: app/bot/handlers/admin/dashboard.py:71
+msgid ""
+"<b>🌐 VPN Management Panel</b>\n"
+"\n"
+"Manage VPN services, operators, connection statistics, and user access.\n"
+"Monitor performance and control service availability from here. 🔐🚀"
+msgstr ""
+"<b>🌐 پنل مدیریت VPN</b>\n"
+"\n"
+"سرویس‌های VPN، اپراتورها، آمار اتصال و دسترسی کاربران را مدیریت کنید.\n"
+"عملکرد را نظارت کرده و در دسترس بودن سرویس را از اینجا کنترل نمایید. 🔐🚀"
 
 #: app/bot/handlers/admin/settings_management.py:23
 msgid "Default message"
-msgstr ""
+msgstr "پیام پیش‌فرض"
 
 #: app/bot/handlers/admin/settings_management.py:30
 msgid "💲 Please send the new start bonus amount."
-msgstr ""
+msgstr "💲 لطفاً مبلغ پاداش شروع جدید را ارسال کنید."
 
 #: app/bot/handlers/admin/settings_management.py:34
 msgid "💲 Please send the new referral bonus amount."
-msgstr ""
+msgstr "💲 لطفاً مبلغ پاداش دعوت جدید را ارسال کنید."
 
 #: app/bot/handlers/admin/settings_management.py:79
 msgid "❌ Please send a valid number."
-msgstr ""
+msgstr "❌ لطفاً یک عدد معتبر ارسال کنید."
 
 #: app/bot/handlers/admin/settings_management.py:87
 msgid "❌ The amount cannot be negative. Please send a valid number."
-msgstr ""
+msgstr "❌ مبلغ نمی‌تواند منفی باشد. لطفاً یک عدد معتبر ارسال کنید."
 
 #: app/bot/handlers/admin/settings_management.py:102
 msgid "✅ Bonus updated successfully."
-msgstr ""
+msgstr "✅ پاداش با موفقیت به‌روزرسانی شد."
 
 #: app/bot/handlers/admin/user_management.py:28
 msgid "🔍 Please enter the Telegram ID of the user you want to search for 📝."
-msgstr ""
+msgstr "🔍 لطفاً شناسه تلگرامی کاربری را که می‌خواهید جستجو کنید وارد نمایید 📝."
 
 #: app/bot/handlers/admin/user_management.py:32
 msgid "⛔ Please enter the Telegram ID of the user you want to ban 📝."
-msgstr ""
+msgstr "⛔ لطفاً شناسه تلگرامی کاربری را که می‌خواهید مسدود کنید وارد نمایید 📝."
 
 #: app/bot/handlers/admin/user_management.py:36
 msgid "✅ Please enter the Telegram ID of the user you want to unban 📝."
-msgstr ""
+msgstr "✅ لطفاً شناسه تلگرامی کاربری را که می‌خواهید از مسدودی خارج کنید وارد نمایید 📝."
 
 #: app/bot/handlers/admin/user_management.py:40
-msgid "💰 Please enter the amount to increase the user's balance by 💵."
-msgstr ""
+msgid "💰 Please enter the Telemgram ID to increase the user's balance by 💵."
+msgstr "💰 لطفاً شناسه تلگرامی را برای افزایش موجودی کاربر وارد کنید 💵."
 
 #: app/bot/handlers/admin/user_management.py:44
-msgid "💸 Please enter the amount to decrease the user's balance by 💵."
-msgstr ""
+msgid "💸 Please enter the Telegram ID to decrease the user's balance by 💵."
+msgstr "💸 لطفاً شناسه تلگرامی را برای کاهش موجودی کاربر وارد کنید 💵."
 
 #: app/bot/handlers/admin/user_management.py:48
 msgid "🎁 Please enter the amount to give to all users 💰."
-msgstr ""
+msgstr "🎁 لطفاً مبلغی را که به همه کاربران داده شود وارد کنید 💰."
 
 #: app/bot/handlers/admin/user_management.py:52
 msgid "⚡ Please enter the amount to take from all users 💸."
-msgstr ""
+msgstr "⚡ لطفاً مبلغی را که از همه کاربران کسر شود وارد کنید 💸."
 
 #: app/bot/handlers/admin/user_management.py:117
 #, python-format
@@ -216,46 +311,68 @@ msgid ""
 "• Admin: %(is_admin)s\n"
 "• Banned: %(is_banned)s"
 msgstr ""
+"🔍 اطلاعات کاربر:\n"
+"\n"
+"• شناسه کاربر: <code>%(user_id)d</code>\n"
+"• موجودی: <b>%(balance)d</b>\n"
+"• ادمین: %(is_admin)s\n"
+"• مسدود شده: %(is_banned)s"
 
-#: app/bot/handlers/admin/user_management.py:135
+#: app/bot/handlers/admin/user_management.py:133
+msgid "⚠ You can't ban your self."
+msgstr "⚠ شما نمی‌توانید خودتان را مسدود کنید."
+
+#: app/bot/handlers/admin/user_management.py:140
 #, python-format
 msgid "⛔ User with ID <b>%(user_id)d</b> has been banned."
-msgstr ""
+msgstr "⛔ کاربر با شناسه <b>%(user_id)d</b> مسدود شد."
 
-#: app/bot/handlers/admin/user_management.py:138
+#: app/bot/handlers/admin/user_management.py:143
 #, python-format
 msgid "❌ Failed to ban user with ID <b>%(user_id)d</b>."
-msgstr ""
-
-#: app/bot/handlers/admin/user_management.py:146
-#, python-format
-msgid "✅ User with ID <b>%(user_id)d</b> has been unbanned."
-msgstr ""
+msgstr "❌ مسدود کردن کاربر با شناسه <b>%(user_id)d</b> ناموفق بود."
 
 #: app/bot/handlers/admin/user_management.py:149
+msgid "⚠ You can't unban your self."
+msgstr "⚠ شما نمی‌توانید خودتان را از مسدودی خارج کنید."
+
+#: app/bot/handlers/admin/user_management.py:155
 #, python-format
-msgid "❌ Failed to unban user with ID <b>%(user_id)d</b>."
-msgstr ""
+msgid "✅ User with ID <b>%(user_id)d</b> has been unbanned."
+msgstr "✅ کاربر با شناسه <b>%(user_id)d</b> از مسدودی خارج شد."
 
 #: app/bot/handlers/admin/user_management.py:158
+#, python-format
+msgid "❌ Failed to unban user with ID <b>%(user_id)d</b>."
+msgstr "❌ خارج کردن کاربر با شناسه <b>%(user_id)d</b> از مسدودی ناموفق بود."
+
+#: app/bot/handlers/admin/user_management.py:168
 #, python-format
 msgid ""
 "💰 Please enter the amount to increase balance for user ID "
 "<b>%(user_id)d</b>."
 msgstr ""
+"💰 لطفاً مبلغ افزایش موجودی را برای کاربر با شناسه "
+"<b>%(user_id)d</b> وارد کنید."
 
-#: app/bot/handlers/admin/user_management.py:167
+#: app/bot/handlers/admin/user_management.py:178
 #, python-format
 msgid ""
 "💸 Please enter the amount to decrease balance for user ID "
 "<b>%(user_id)d</b>."
 msgstr ""
+"💸 لطفاً مبلغ کاهش موجودی را برای کاربر با شناسه "
+"<b>%(user_id)d</b> وارد کنید."
 
-#: app/bot/handlers/admin/user_management.py:230
-msgid "❌ Failed to update user balance. Please try again."
-msgstr ""
+#: app/bot/handlers/admin/user_management.py:212
+msgid "❌ Amount must be number 💰."
+msgstr "❌ مبلغ باید عدد باشد 💰."
 
 #: app/bot/handlers/admin/user_management.py:241
+msgid "❌ Failed to update user balance. Please try again."
+msgstr "❌ به‌روزرسانی موجودی کاربر ناموفق بود. لطفاً دوباره تلاش کنید."
+
+#: app/bot/handlers/admin/user_management.py:252
 #, python-format
 msgid ""
 "✅ Balance %(action)s successfully.\n"
@@ -264,9 +381,14 @@ msgid ""
 "💰 Amount: %(amount)s\n"
 "📊 New Balance: %(balance)s"
 msgstr ""
+"✅ موجودی با موفقیت %(action)s شد.\n"
+"\n"
+"👤 شناسه کاربر: <code>%(user_id)s</code>\n"
+"💰 مبلغ: %(amount)s\n"
+"📊 موجودی جدید: %(balance)s"
 
-#: app/bot/handlers/admin/user_management.py:256
-#: app/bot/handlers/admin/user_management.py:290
+#: app/bot/handlers/admin/user_management.py:267
+#: app/bot/handlers/admin/user_management.py:301
 #, python-format
 msgid ""
 "💳 Your balance has been %(action)s.\n"
@@ -274,241 +396,345 @@ msgid ""
 "💰 Amount: %(amount)s\n"
 "📊 Current Balance: %(balance)s"
 msgstr ""
+"💳 موجودی شما %(action)s شد.\n"
+"\n"
+"💰 مبلغ: %(amount)s\n"
+"📊 موجودی فعلی: %(balance)s"
 
-#: app/bot/handlers/admin/user_management.py:282
+#: app/bot/handlers/admin/user_management.py:293
 msgid "❌ Failed to update balance for all users. Please try again."
-msgstr ""
+msgstr "❌ به‌روزرسانی موجودی برای همه کاربران ناموفق بود. لطفاً دوباره تلاش کنید."
 
-#: app/bot/handlers/admin/user_management.py:312
+#: app/bot/handlers/admin/user_management.py:323
 #, python-format
 msgid ""
 "✅ Balance for all users has been %(action)s with %(amount)s .\n"
 "\n"
 msgstr ""
+"✅ موجودی همه کاربران به میزان %(amount)s %(action)s شد.\n"
+"\n"
 
-#: app/bot/handlers/channels/join_left_checker.py:58
-msgid "⚠ You have left the channel. Your access has been revoked."
-msgstr ""
-
-#: app/bot/handlers/client/dashboard.py:20 app/bot/handlers/others/back.py:22
-#: app/bot/handlers/others/back.py:84
-msgid "Hi, Welcome to this panel"
-msgstr ""
-
-#: app/bot/handlers/client/dashboard.py:28
+#: app/bot/handlers/admin/vpn_managment.py:37
 msgid ""
-"<b>👋 Welcome!</b>\n"
-"\n"
-"Glad to see you here! This is your <i>Main Dashboard</i> 🚀.\n"
-"From here, you can explore all the features, manage your settings, and "
-"start your journey with us. ✨\n"
-"\n"
-"Use the buttons below to navigate and get started!"
+"👁 <b>View Vpn</b>\n"
+"Please enter Vpn ID 💡"
 msgstr ""
+"👁 <b>مشاهده VPN</b>\n"
+"لطفاً شناسه VPN را وارد کنید 💡"
 
-#: app/bot/handlers/middleware/user_check.py:86
+#: app/bot/handlers/admin/vpn_managment.py:49
+msgid ""
+"➕ <b>Add a New Vpn</b>\n"
+"Please select operator 📱"
+msgstr ""
+"➕ <b>افزودن VPN جدید</b>\n"
+"لطفاً اپراتور را انتخاب کنید 📱"
+
+#: app/bot/handlers/admin/vpn_managment.py:62
+msgid ""
+"❌ <b>Remove Vpn</b>\n"
+"Please enter Vpn ID 💡"
+msgstr ""
+"❌ <b>حذف VPN</b>\n"
+"لطفاً شناسه VPN را وارد کنید 💡"
+
+#: app/bot/handlers/admin/vpn_managment.py:199
+#, python-format
+msgid "✅ Vpn with ID <code>%(vpn_id)d</code> deleted."
+msgstr "✅ VPN با شناسه <code>%(vpn_id)d</code> حذف شد."
+
+#: app/bot/handlers/admin/vpn_managment.py:201
+msgid "💤 Delete vpn canceled."
+msgstr "💤 حذف VPN لغو شد."
+
+#: app/bot/handlers/admin/vpn_managment.py:233
+msgid "⚠ Please select operator from keyboard."
+msgstr "⚠ لطفاً اپراتور را از صفحه‌کلید انتخاب کنید."
+
+#: app/bot/handlers/admin/vpn_managment.py:242
+#: app/bot/handlers/admin/vpn_managment.py:289
+msgid "🆗 Please select vpn type."
+msgstr "🆗 لطفاً نوع VPN را انتخاب کنید."
+
+#: app/bot/handlers/admin/vpn_managment.py:275
+msgid "⚠ Please select vpn type from keyboard."
+msgstr "⚠ لطفاً نوع VPN را از صفحه‌کلید انتخاب کنید."
+
+#: app/bot/handlers/admin/vpn_managment.py:326
+#, python-format
+msgid ""
+"📛 Please add the bot as an administrator to the VPN channel (ID: "
+"%(vpn_channel)d) and try again."
+msgstr ""
+"📛 لطفاً ربات را به عنوان ادمین به کانال VPN (شناسه: "
+"%(vpn_channel)d) اضافه کنید و دوباره تلاش نمایید."
+
+#: app/bot/handlers/admin/vpn_managment.py:351
+#, python-format
+msgid ""
+"✅ <b>Vpn Added:</b>\n"
+"\n"
+"🆔 <b>Vpn ID:</b> <code>%(vpn_id)d</code>\n"
+"📶 <b>Operator:</b> %(operator)s\n"
+"♻ <b>Vpn Type:</b> %(vpn_type)s"
+msgstr ""
+"✅ <b>VPN اضافه شد:</b>\n"
+"\n"
+"🆔 <b>شناسه VPN:</b> <code>%(vpn_id)d</code>\n"
+"📶 <b>اپراتور:</b> %(operator)s\n"
+"♻ <b>نوع VPN:</b> %(vpn_type)s"
+
+#: app/bot/handlers/channels/join_left_checker.py:57
+msgid "⚠ You have left the channel. Your access has been revoked."
+msgstr "⚠ شما کانال را ترک کرده‌اید. دسترسی شما لغو شد."
+
+#: app/bot/handlers/client/dashboard.py:22 app/bot/handlers/others/back.py:23
+#: app/bot/handlers/others/back.py:98 app/bot/handlers/others/back.py:138
+msgid "Hi, Welcome to this panel"
+msgstr "سلام، به این پنل خوش آمدید"
+
+#: app/bot/handlers/client/dashboard.py:88
+#, python-format
+msgid "✅ You Operator updated to: %(operator)s"
+msgstr "✅ اپراتور شما به‌روزرسانی شد: %(operator)s"
+
+#: app/bot/handlers/client/vpn.py:91
+msgid ""
+"<b>❌ Sorry!</b>\n"
+"Unfortunately, <b>no results</b> were found for this operator.\n"
+"🙏 We apologize for the inconvenience.\n"
+"<b>👉 Please try another option.</b>"
+msgstr ""
+"<b>❌ متأسفیم!</b>\n"
+"متأسفانه، <b>نتیجه‌ای</b> برای این اپراتور یافت نشد.\n"
+"🙏 از ناراحتی پیش آمده پوزش می‌طلبیم.\n"
+"<b>👉 لطفاً گزینه دیگری را امتحان کنید.</b>"
+
+#: app/bot/handlers/client/vpn.py:105
+msgid ""
+"<b>⚠️ Delivery Failed</b>\n"
+"An error occurred while sending the service.\n"
+"Please try again later."
+msgstr ""
+"<b>⚠️ تحویل ناموفق</b>\n"
+"هنگام ارسال سرویس خطایی رخ داد.\n"
+"لطفاً بعداً دوباره تلاش کنید."
+
+#: app/bot/handlers/client/vpn.py:119
+#, python-format
+msgid "📶 Connection Rating: %(rating)d"
+msgstr "📶 امتیاز اتصال: %(rating)d"
+
+#: app/bot/handlers/client/vpn.py:122
+#, python-format
+msgid ""
+"🧪 The service is currently under testing.\n"
+"A total of %(total)d votes have been recorded so far."
+msgstr ""
+"🧪 این سرویس در حال حاضر در مرحله آزمایشی قرار دارد.\n"
+"در مجموع تاکنون %(total)d رأی ثبت شده است."
+
+#: app/bot/handlers/client/vpn.py:196
+msgid ""
+"💙 Thanks for your feedback!\n"
+"Your vote has been recorded successfully."
+msgstr ""
+"💙 از بازخورد شما متشکریم!\n"
+"رأی شما با موفقیت ثبت شد."
+
+#: app/bot/handlers/middleware/user_check.py:81
 msgid ""
 "⚠ To use the robot's services, you must first become a member of the "
 "following channels."
 msgstr ""
+"⚠ برای استفاده از خدمات ربات، ابتدا باید عضو کانال‌های زیر شوید."
 
-#: app/bot/handlers/middleware/user_check.py:104
+#: app/bot/handlers/middleware/user_check.py:99
 msgid ""
 "🎉 <b>Great news!</b>\n"
 "🤝 Thanks for adding a new referral!"
 msgstr ""
+"🎉 <b>خبر عالی!</b>\n"
+"🤝 ممنون از دعوت دوست جدید!"
 
-#: app/bot/handlers/others/back.py:30
+#: app/bot/handlers/others/back.py:31
 msgid ""
 "<b>🔙 Back to Admin Management</b>\n"
 "\n"
 "You are now back in the Admin Management panel. Manage your admins and "
 "permissions here."
 msgstr ""
+"<b>🔙 بازگشت به مدیریت ادمین‌ها</b>\n"
+"\n"
+"شما اکنون به پنل مدیریت ادمین‌ها بازگشته‌اید. ادمین‌ها و مجوزها را اینجا مدیریت کنید."
 
-#: app/bot/handlers/others/back.py:37
+#: app/bot/handlers/others/back.py:38
 msgid ""
 "<b>📢 Back to Broadcast Panel</b>\n"
 "\n"
 "You are now back in the Broadcast Message panel. Send messages to your "
 "users here."
 msgstr ""
+"<b>📢 بازگشت به پنل ارسال همگانی</b>\n"
+"\n"
+"شما اکنون به پنل ارسال پیام همگانی بازگشته‌اید. پیام‌ها را به کاربران خود اینجا ارسال کنید."
 
-#: app/bot/handlers/others/back.py:44
+#: app/bot/handlers/others/back.py:45
 msgid ""
 "<b>📺 Back to Channel Management</b>\n"
 "\n"
 "You are now back in the Channel Management panel. Manage your channels "
 "and posts here."
 msgstr ""
+"<b>📺 بازگشت به مدیریت کانال‌ها</b>\n"
+"\n"
+"شما اکنون به پنل مدیریت کانال‌ها بازگشته‌اید. کانال‌ها و پست‌ها را اینجا مدیریت کنید."
 
-#: app/bot/handlers/others/back.py:51
+#: app/bot/handlers/others/back.py:52
 msgid ""
 "<b>👥 Back to User Management</b>\n"
 "\n"
 "You are now back in the User Management panel. View and manage your users"
 " here."
 msgstr ""
+"<b>👥 بازگشت به مدیریت کاربران</b>\n"
+"\n"
+"شما اکنون به پنل مدیریت کاربران بازگشته‌اید. کاربران خود را اینجا مشاهده و مدیریت کنید."
 
-#: app/bot/handlers/others/back.py:92
+#: app/bot/handlers/others/back.py:59
+msgid ""
+"<b>📶 Back to Vpn Management</b>\n"
+"\n"
+"You are now back in the Vpn Management panel. View and manage your vpns "
+"here."
+msgstr ""
+"<b>📶 بازگشت به مدیریت VPN</b>\n"
+"\n"
+"شما اکنون به پنل مدیریت VPN بازگشته‌اید. VPNهای خود را اینجا مشاهده و مدیریت کنید."
+
+#: app/bot/handlers/others/back.py:66
+msgid ""
+"<b>👑 Back to Admin Panel</b>\n"
+"\n"
+"You are now back in the Admin panel. View and manage your bot here."
+msgstr ""
+"<b>👑 بازگشت به پنل ادمین</b>\n"
+"\n"
+"شما اکنون به پنل ادمین بازگشته‌اید. ربات خود را اینجا مشاهده و مدیریت کنید."
+
+#: app/bot/handlers/others/back.py:106
 msgid ""
 "<b>🔙 Back to Main Menu</b>\n"
 "\n"
 "You are now back in the main menu."
 msgstr ""
+"<b>🔙 بازگشت به منوی اصلی</b>\n"
+"\n"
+"شما اکنون به منوی اصلی بازگشته‌اید."
 
-#: app/bot/keyboards/admin_panel.py:13
-msgid "📊 Bot Statistics"
-msgstr ""
+#: app/bot/handlers/others/back.py:143
+msgid "🔙 You have exited the operator change panel and returned to the main menu."
+msgstr "🔙 شما از پنل تغییر اپراتور خارج شده و به منوی اصلی بازگشته‌اید."
 
 #: app/bot/keyboards/admin_panel.py:14
-msgid "🛡 Admin Management"
-msgstr ""
+msgid "📊 Bot Statistics"
+msgstr "📊 آمار ربات"
 
 #: app/bot/keyboards/admin_panel.py:15
-msgid "👥 User Management"
-msgstr ""
+msgid "🛡 Admin Management"
+msgstr "🛡 مدیریت ادمین‌ها"
 
 #: app/bot/keyboards/admin_panel.py:16
-msgid "📢 Channel Management"
-msgstr ""
+msgid "👥 User Management"
+msgstr "👥 مدیریت کاربران"
 
 #: app/bot/keyboards/admin_panel.py:17
-msgid "✉️ Broadcast Message"
-msgstr ""
+msgid "📢 Channel Management"
+msgstr "📢 مدیریت کانال‌ها"
 
 #: app/bot/keyboards/admin_panel.py:18
+msgid "✉️ Broadcast Message"
+msgstr "✉️ ارسال پیام همگانی"
+
+#: app/bot/keyboards/admin_panel.py:19
+msgid "📶 Vpn Managment"
+msgstr "📶 مدیریت VPN"
+
+#: app/bot/keyboards/admin_panel.py:20
 msgid "⚙️ Bot Settings"
-msgstr ""
+msgstr "⚙️ تنظیمات ربات"
 
-#: app/bot/keyboards/admin_panel.py:37
+#: app/bot/keyboards/admin_panel.py:42
 msgid "👤 View Admins"
-msgstr ""
+msgstr "👤 مشاهده ادمین‌ها"
 
-#: app/bot/keyboards/admin_panel.py:38
+#: app/bot/keyboards/admin_panel.py:43
 msgid "➕ Add Admin"
-msgstr ""
+msgstr "➕ افزودن ادمین"
 
-#: app/bot/keyboards/admin_panel.py:39
+#: app/bot/keyboards/admin_panel.py:44
 msgid "➖ Remove Admin"
-msgstr ""
-
-#: app/bot/keyboards/admin_panel.py:57
-msgid "🔎 Search User"
-msgstr ""
-
-#: app/bot/keyboards/admin_panel.py:58
-msgid "🚫 Ban User"
-msgstr ""
-
-#: app/bot/keyboards/admin_panel.py:59
-msgid "✅ Unban User"
-msgstr ""
-
-#: app/bot/keyboards/admin_panel.py:60
-msgid "💰 Increase Balance"
-msgstr ""
-
-#: app/bot/keyboards/admin_panel.py:61
-msgid "💸 Decrease Balance"
-msgstr ""
+msgstr "➖ حذف ادمین"
 
 #: app/bot/keyboards/admin_panel.py:62
-msgid "🎁 Give Balance to All"
-msgstr ""
+msgid "🔎 Search User"
+msgstr "🔎 جستجوی کاربر"
 
 #: app/bot/keyboards/admin_panel.py:63
+msgid "🚫 Ban User"
+msgstr "🚫 مسدود کردن کاربر"
+
+#: app/bot/keyboards/admin_panel.py:64
+msgid "✅ Unban User"
+msgstr "✅ رفع مسدودی کاربر"
+
+#: app/bot/keyboards/admin_panel.py:65
+msgid "💰 Increase Balance"
+msgstr "💰 افزایش موجودی"
+
+#: app/bot/keyboards/admin_panel.py:66
+msgid "💸 Decrease Balance"
+msgstr "💸 کاهش موجودی"
+
+#: app/bot/keyboards/admin_panel.py:67
+msgid "🎁 Give Balance to All"
+msgstr "🎁 افزایش موجودی همه"
+
+#: app/bot/keyboards/admin_panel.py:68
 msgid "⚡ Take Balance from All"
-msgstr ""
+msgstr "⚡ کاهش موجودی همه"
 
-#: app/bot/keyboards/admin_panel.py:89
+#: app/bot/keyboards/admin_panel.py:94
 msgid "📤 Send to One User"
-msgstr ""
+msgstr "📤 ارسال به یک کاربر"
 
-#: app/bot/keyboards/admin_panel.py:90
+#: app/bot/keyboards/admin_panel.py:95
 msgid "📤 Send to All Users"
-msgstr ""
+msgstr "📤 ارسال به همه کاربران"
 
-#: app/bot/keyboards/admin_panel.py:91
+#: app/bot/keyboards/admin_panel.py:96
 msgid "🔁 Forward to One User"
-msgstr ""
+msgstr "🔁 فوروارد به یک کاربر"
 
-#: app/bot/keyboards/admin_panel.py:92
+#: app/bot/keyboards/admin_panel.py:97
 msgid "🔁 Forward to All Users"
-msgstr ""
+msgstr "🔁 فوروارد به همه کاربران"
 
-#: app/bot/keyboards/admin_panel.py:136
+#: app/bot/keyboards/admin_panel.py:141
 msgid "Delete Channel 🗑."
-msgstr ""
+msgstr "🗑 حذف کانال"
 
-#: app/bot/keyboards/admin_panel.py:145
+#: app/bot/keyboards/admin_panel.py:150
 msgid "➕ Add New Channel"
-msgstr ""
+msgstr "➕ افزودن کانال جدید"
 
-#: app/bot/keyboards/admin_panel.py:155
-msgid "🔄 Change Referral Bonus"
-msgstr ""
+#: app/bot/keyboards/admin_panel.py:160
+msgid "👀 View Vpn"
+msgstr "👀 مشاهده VPN"
 
-#: app/bot/keyboards/admin_panel.py:156
-msgid "🔄 Change Start Bonus"
-msgstr ""
+#: app/bot/keyboards/admin_panel.py:161
+msgid "➕ Add Vpn"
+msgstr "➕ افزودن VPN"
 
-#: app/bot/keyboards/admin_panel.py:171
-msgid "🔙 Back to Settings Management"
-msgstr ""
-
-#: app/bot/keyboards/admin_panel.py:183
-msgid "🔙 Back to Admin Management"
-msgstr ""
-
-#: app/bot/keyboards/admin_panel.py:197
-msgid "🔙 Back to User Management"
-msgstr ""
-
-#: app/bot/keyboards/admin_panel.py:212
-msgid "🔙 Back to Broadcast Panel"
-msgstr ""
-
-#: app/bot/keyboards/admin_panel.py:227
-msgid "🔙 Back to Channel Management"
-msgstr ""
-
-#: app/bot/keyboards/user_panel.py:30
-msgid "🔃 Check Membership"
-msgstr ""
-
-#: app/constants/text_common.py:5
-msgid "⬅️ Back to Admin Panel"
-msgstr ""
-
-#: app/constants/text_common.py:8
-msgid "⚠️ An error occurred while processing your request. Please try again."
-msgstr ""
-
-#: app/constants/text_common.py:9
-msgid "❌ Invalid command entered. Please select a valid option from the panel."
-msgstr ""
-
-#: app/constants/text_common.py:10
-#, python-format
-msgid "⚠️ No user found with ID <b>%(user_id)d</b>."
-msgstr ""
-
-#: app/constants/text_common.py:11
-msgid "⚠️ Invalid user ID."
-msgstr ""
-
-#: app/constants/text_common.py:12
-msgid "increased"
-msgstr ""
-
-#: app/constants/text_common.py:13
-msgid "decreased"
-msgstr ""
-
-#: app/constants/text_common.py:14
-msgid ""
-"✉ Please send me the message you want to broadcast. You can also include "
-"media if you wish."
-msgstr ""
-
+#: app/bot/keyboards/admin_panel.py:162
+msgid
