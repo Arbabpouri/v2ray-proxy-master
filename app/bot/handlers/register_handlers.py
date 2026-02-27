@@ -68,8 +68,8 @@ def register_all_handlers() -> None:
         event=events.CallbackQuery(
             func=lambda e: set_filter(
                 e,
-                data_parsers=user_panel_keyboards.ChangeOpratorKeyboard.parse_data,
-                actions=user_panel_keyboards.ChangeOpratorKeyboard.Actions.BACK,
+                data_parsers=user_panel_keyboards.ChangeOperatorKeyboard.parse_data,
+                actions=user_panel_keyboards.ChangeOperatorKeyboard.Actions.BACK,
             )
         ),
     )
@@ -432,6 +432,17 @@ def register_all_handlers() -> None:
                     Commands.CMD_START,
                     user_panel_keyboards.UserPanelKeyboard.Texts.CHANGE_OPERATOR,
                 ]
+            )
+        )
+    )
+    
+    bot.add_event_handler(
+        callback=user_dashboard.change_operator, 
+        event=events.CallbackQuery(
+            func=lambda e: set_filter(
+                e,
+                data_parsers=user_panel_keyboards.ChangeOperatorKeyboard.parse_data,
+                actions=user_panel_keyboards.ChangeOperatorKeyboard.Actions.CHANGE,
             )
         )
     )
