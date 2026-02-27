@@ -101,7 +101,7 @@ class SqlRepoBase[TDomain, TModelOrDoc](RepoBase[TDomain, TModelOrDoc]):
             session.add(add_item)
             await session.commit()
             await session.refresh(add_item)
-            return obj
+            return add_item
     
     async def update(self, obj: TDomain) -> TDomain | None:
         if not isinstance(obj, self.domain):
