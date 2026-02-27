@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from app.core.settings import settings
 from app.infrastructure.logging.logger import get_logger
 from app.services.user_service import user_service
-
+from scripts.i18n.paths import DOMAIN, LOCALES
 
 logger = get_logger(__name__)
 
@@ -16,10 +16,9 @@ for lang in settings.languages:
     try:
 
         _translations[lang] = gettext.translation(
-            domain="bot",
-            localedir=settings.locale_dir,
+            domain=DOMAIN,
+            localedir=LOCALES,
             languages=[lang],
-            fallback=True,
         )
     
     except Exception as e:
@@ -51,8 +50,7 @@ async def async_translate(language: Optional[str] = None, user_id: Optional[int]
     else:
         
         user = await user_service.get_user(telegram_user_id=user_id)
-        user_lang = user.language if user and user.language and user.language in settings.languages else settings.default_lang
-        lang = user_lang if user_lang and user_lang in settings.languages else settings.default_lang
+        lang = user.language if user and user.language and user.language in settings.languages else settings.default_lang
 
     try:
         token = _language_ctx_var.set(lang)

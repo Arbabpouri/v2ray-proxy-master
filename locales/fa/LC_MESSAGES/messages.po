@@ -1,4 +1,4 @@
-# Persian translations for PROJECT.
+# Translations template for PROJECT.
 # Copyright (C) 2026 ORGANIZATION
 # This file is distributed under the same license as the PROJECT project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
@@ -7,12 +7,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-02-27 14:52+0330\n"
-"PO-Revision-Date: 2026-02-20 15:46+0330\n"
+"POT-Creation-Date: 2026-02-27 15:18+0330\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: fa\n"
-"Language-Team: fa <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -139,12 +137,8 @@ msgid "📬 Your message has been queued for sending ... ."
 msgstr "📬 پیام شما در صف ارسال قرار گرفت ... ."
 
 #: app/bot/handlers/admin/channel_management.py:24
-msgid ""
-"⚠ Please first make the bot a channel admin, then forward a message from "
-"the channel to the bot."
-msgstr ""
-"⚠ لطفاً ابتدا ربات را ادمین کانال کنید، سپس یک پیام را از کانال به ربات "
-"فوروارد نمایید."
+msgid "⚠ Please first make the bot a channel admin, then forward a message from the channel to the bot."
+msgstr "⚠ لطفاً ابتدا ربات را ادمین کانال کنید، سپس یک پیام را از کانال به ربات فوروارد نمایید."
 
 #: app/bot/handlers/admin/channel_management.py:65
 msgid "⛔ This channel already exis."
@@ -156,12 +150,8 @@ msgid "✅ Channel <code>%(channel_name)s</code> Added Successfully."
 msgstr "✅ کانال <code>%(channel_name)s</code> با موفقیت اضافه شد."
 
 #: app/bot/handlers/admin/channel_management.py:86
-msgid ""
-"⚠️ Failed to add channel. Please make sure the bot is an admin in the "
-"channel and try again."
-msgstr ""
-"⚠️ افزودن کانال ناموفق بود. لطفاً مطمئن شوید ربات در کانال ادمین است و دوباره "
-"تلاش کنید."
+msgid "⚠️ Failed to add channel. Please make sure the bot is an admin in the channel and try again."
+msgstr "⚠️ افزودن کانال ناموفق بود. لطفاً مطمئن شوید ربات در کانال ادمین است و دوباره تلاش کنید."
 
 #: app/bot/handlers/admin/channel_management.py:127
 #, python-format
@@ -209,8 +199,7 @@ msgstr ""
 msgid ""
 "<b>📢 Broadcast Panel</b>\n"
 "\n"
-"Send messages to all users or target groups. Reach your audience "
-"instantly! ✉️"
+"Send messages to all users or target groups. Reach your audience instantly! ✉️"
 msgstr ""
 "<b>📢 پنل ارسال همگانی</b>\n"
 "\n"
@@ -230,8 +219,7 @@ msgstr ""
 msgid ""
 "<b>⚙️ Settings Panel</b>\n"
 "\n"
-"Configure bot settings, preferences, and other options to customize your "
-"experience. 🛠"
+"Configure bot settings, preferences, and other options to customize your experience. 🛠"
 msgstr ""
 "<b>⚙️ پنل تنظیمات</b>\n"
 "\n"
@@ -348,21 +336,13 @@ msgstr "❌ خارج کردن کاربر با شناسه <b>%(user_id)d</b> از
 
 #: app/bot/handlers/admin/user_management.py:168
 #, python-format
-msgid ""
-"💰 Please enter the amount to increase balance for user ID "
-"<b>%(user_id)d</b>."
-msgstr ""
-"💰 لطفاً مبلغ افزایش موجودی را برای کاربر با شناسه "
-"<b>%(user_id)d</b> وارد کنید."
+msgid "💰 Please enter the amount to increase balance for user ID <b>%(user_id)d</b>."
+msgstr "💰 لطفاً مبلغ افزایش موجودی را برای کاربر با شناسه <b>%(user_id)d</b> وارد کنید."
 
 #: app/bot/handlers/admin/user_management.py:178
 #, python-format
-msgid ""
-"💸 Please enter the amount to decrease balance for user ID "
-"<b>%(user_id)d</b>."
-msgstr ""
-"💸 لطفاً مبلغ کاهش موجودی را برای کاربر با شناسه "
-"<b>%(user_id)d</b> وارد کنید."
+msgid "💸 Please enter the amount to decrease balance for user ID <b>%(user_id)d</b>."
+msgstr "💸 لطفاً مبلغ کاهش موجودی را برای کاربر با شناسه <b>%(user_id)d</b> وارد کنید."
 
 #: app/bot/handlers/admin/user_management.py:212
 msgid "❌ Amount must be number 💰."
@@ -462,12 +442,8 @@ msgstr "⚠ لطفاً نوع VPN را از صفحه‌کلید انتخاب ک�
 
 #: app/bot/handlers/admin/vpn_managment.py:326
 #, python-format
-msgid ""
-"📛 Please add the bot as an administrator to the VPN channel (ID: "
-"%(vpn_channel)d) and try again."
-msgstr ""
-"📛 لطفاً ربات را به عنوان ادمین به کانال VPN (شناسه: "
-"%(vpn_channel)d) اضافه کنید و دوباره تلاش نمایید."
+msgid "📛 Please add the bot as an administrator to the VPN channel (ID: %(vpn_channel)d) and try again."
+msgstr "📛 لطفاً ربات را به عنوان ادمین به کانال VPN (شناسه: %(vpn_channel)d) اضافه کنید و دوباره تلاش نمایید."
 
 #: app/bot/handlers/admin/vpn_managment.py:351
 #, python-format
@@ -543,11 +519,8 @@ msgstr ""
 "رأی شما با موفقیت ثبت شد."
 
 #: app/bot/handlers/middleware/user_check.py:81
-msgid ""
-"⚠ To use the robot's services, you must first become a member of the "
-"following channels."
-msgstr ""
-"⚠ برای استفاده از خدمات ربات، ابتدا باید عضو کانال‌های زیر شوید."
+msgid "⚠ To use the robot's services, you must first become a member of the following channels."
+msgstr "⚠ برای استفاده از خدمات ربات، ابتدا باید عضو کانال‌های زیر شوید."
 
 #: app/bot/handlers/middleware/user_check.py:99
 msgid ""
@@ -561,8 +534,7 @@ msgstr ""
 msgid ""
 "<b>🔙 Back to Admin Management</b>\n"
 "\n"
-"You are now back in the Admin Management panel. Manage your admins and "
-"permissions here."
+"You are now back in the Admin Management panel. Manage your admins and permissions here."
 msgstr ""
 "<b>🔙 بازگشت به مدیریت ادمین‌ها</b>\n"
 "\n"
@@ -572,8 +544,7 @@ msgstr ""
 msgid ""
 "<b>📢 Back to Broadcast Panel</b>\n"
 "\n"
-"You are now back in the Broadcast Message panel. Send messages to your "
-"users here."
+"You are now back in the Broadcast Message panel. Send messages to your users here."
 msgstr ""
 "<b>📢 بازگشت به پنل ارسال همگانی</b>\n"
 "\n"
@@ -583,8 +554,7 @@ msgstr ""
 msgid ""
 "<b>📺 Back to Channel Management</b>\n"
 "\n"
-"You are now back in the Channel Management panel. Manage your channels "
-"and posts here."
+"You are now back in the Channel Management panel. Manage your channels and posts here."
 msgstr ""
 "<b>📺 بازگشت به مدیریت کانال‌ها</b>\n"
 "\n"
@@ -594,8 +564,7 @@ msgstr ""
 msgid ""
 "<b>👥 Back to User Management</b>\n"
 "\n"
-"You are now back in the User Management panel. View and manage your users"
-" here."
+"You are now back in the User Management panel. View and manage your users here."
 msgstr ""
 "<b>👥 بازگشت به مدیریت کاربران</b>\n"
 "\n"
@@ -605,8 +574,7 @@ msgstr ""
 msgid ""
 "<b>📶 Back to Vpn Management</b>\n"
 "\n"
-"You are now back in the Vpn Management panel. View and manage your vpns "
-"here."
+"You are now back in the Vpn Management panel. View and manage your vpns here."
 msgstr ""
 "<b>📶 بازگشت به مدیریت VPN</b>\n"
 "\n"
@@ -737,4 +705,149 @@ msgid "➕ Add Vpn"
 msgstr "➕ افزودن VPN"
 
 #: app/bot/keyboards/admin_panel.py:162
-msgid
+msgid "➖ Remove Vpn"
+msgstr "➖ حذف VPN"
+
+#: app/bot/keyboards/admin_panel.py:180
+msgid "🔄 Change Referral Bonus"
+msgstr "🔄 تغییر پاداش دعوت"
+
+#: app/bot/keyboards/admin_panel.py:181
+msgid "🔄 Change Start Bonus"
+msgstr "🔄 تغییر پاداش شروع"
+
+#: app/bot/keyboards/admin_panel.py:196
+msgid "🔙 Back to Settings Management"
+msgstr "🔙 بازگشت به مدیریت تنظیمات"
+
+#: app/bot/keyboards/admin_panel.py:208
+msgid "🔙 Back to Admin Management"
+msgstr "🔙 بازگشت به مدیریت ادمین‌ها"
+
+#: app/bot/keyboards/admin_panel.py:222
+msgid "🔙 Back to User Management"
+msgstr "🔙 بازگشت به مدیریت کاربران"
+
+#: app/bot/keyboards/admin_panel.py:237
+msgid "🔙 Back to Broadcast Panel"
+msgstr "🔙 بازگشت به پنل ارسال همگانی"
+
+#: app/bot/keyboards/admin_panel.py:252
+msgid "🔙 Back to Channel Management"
+msgstr "🔙 بازگشت به مدیریت کانال‌ها"
+
+#: app/bot/keyboards/admin_panel.py:267
+msgid "🔙 Back to Vpn Managment"
+msgstr "🔙 بازگشت به مدیریت VPN"
+
+#: app/bot/keyboards/user_panel.py:14
+msgid "🚀 Get V2Ray Config"
+msgstr "🚀 دریافت کانفیگ V2Ray"
+
+#: app/bot/keyboards/user_panel.py:15
+msgid "🌐 Get Telegram Proxy"
+msgstr "🌐 دریافت پروکسی تلگرام"
+
+#: app/bot/keyboards/user_panel.py:16
+msgid "⚡ Get Napsternet Config"
+msgstr "⚡ دریافت کانفیگ Napsternet"
+
+#: app/bot/keyboards/user_panel.py:17
+msgid "📡 Change Operator"
+msgstr "📡 تغییر اپراتور"
+
+#: app/bot/keyboards/user_panel.py:85
+msgid "✅ Yes, Connected"
+msgstr "✅ بله، متصل شدم"
+
+#: app/bot/keyboards/user_panel.py:86
+msgid "❌ No, Not Connected"
+msgstr "❌ خیر، متصل نشدم"
+
+#: app/bot/keyboards/user_panel.py:89
+msgid "Next Service ⏭"
+msgstr "سرویس بعدی ⏭"
+
+#: app/bot/keyboards/user_panel.py:117
+msgid "🔃 Check Membership"
+msgstr "🔃 بررسی عضویت"
+
+#: app/constants/text_common.py:5
+msgid "⬅️ Back to Admin Panel"
+msgstr "⬅️ بازگشت به پنل ادمین"
+
+#: app/constants/text_common.py:6
+msgid "⬅️ Back to User Panel"
+msgstr "⬅️ بازگشت به پنل کاربر"
+
+#: app/constants/text_common.py:7
+msgid "✅ Yes"
+msgstr "✅ بله"
+
+#: app/constants/text_common.py:8
+msgid "❌ No"
+msgstr "❌ خیر"
+
+#: app/constants/text_common.py:11
+msgid "⚠️ An error occurred while processing your request. Please try again."
+msgstr "⚠️ هنگام پردازش درخواست شما خطایی رخ داد. لطفاً دوباره تلاش کنید."
+
+#: app/constants/text_common.py:12
+msgid "❌ Invalid command entered. Please select a valid option from the panel."
+msgstr "❌ دستور نامعتبر وارد شد. لطفاً یک گزینه معتبر از پنل انتخاب کنید."
+
+#: app/constants/text_common.py:13
+#, python-format
+msgid "⚠️ No user found with ID <b>%(user_id)d</b>."
+msgstr "⚠️ کاربری با شناسه <b>%(user_id)d</b> یافت نشد."
+
+#: app/constants/text_common.py:14
+msgid "⚠️ Invalid user ID."
+msgstr "⚠️ شناسه کاربر نامعتبر است."
+
+#: app/constants/text_common.py:15
+msgid "increased"
+msgstr "افزایش یافت"
+
+#: app/constants/text_common.py:16
+msgid "decreased"
+msgstr "کاهش یافت"
+
+#: app/constants/text_common.py:17
+msgid "✉ Please send me the message you want to broadcast. You can also include media if you wish."
+msgstr "✉ لطفاً پیامی را که می‌خواهید ارسال همگانی کنید برای من بفرستید. در صورت تمایل می‌توانید رسانه نیز ضمیمه کنید."
+
+#: app/constants/text_common.py:19
+msgid ""
+"<b>👋 Welcome!</b>\n"
+"\n"
+"Glad to see you here! This is your <i>Main Dashboard</i> 🚀.\n"
+"From here, you can explore all the features, manage your settings, and start your journey with us. ✨\n"
+"\n"
+"Use the buttons below to navigate and get started!"
+msgstr ""
+"<b>👋 خوش آمدید!</b>\n"
+"\n"
+"از دیدنتان خوشحالیم! این <i>داشبورد اصلی</i> شماست 🚀.\n"
+"از اینجا می‌توانید تمام ویژگی‌ها را کاوش کنید، تنظیمات خود را مدیریت کنید و سفر خود را با ما آغاز نمایید. ✨\n"
+"\n"
+"برای پیمایش و شروع کار از دکمه‌های زیر استفاده کنید!"
+
+#: app/constants/text_common.py:26
+msgid ""
+"<b>📡 Choose SIM Operator</b>\n"
+"Select your 📶 network to continue.\n"
+"<b>👇 Continue</b>"
+msgstr ""
+"<b>📡 انتخاب اپراتور سیم‌کارت</b>\n"
+"برای ادامه، شبکه 📶 خود را انتخاب کنید.\n"
+"<b>👇 ادامه</b>"
+
+#: app/constants/text_common.py:30
+#, python-format
+msgid "⚠️ No vpn found with ID <b>%(vpn_id)s</b>."
+msgstr "⚠️ هیچ VPN با شناسه <b>%(vpn_id)s</b> یافت نشد."
+
+#: app/constants/text_common.py:31
+msgid "🙄 Are you sure ???"
+msgstr "🙄 آیا مطمئن هستید؟؟؟"
