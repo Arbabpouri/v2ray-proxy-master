@@ -65,7 +65,7 @@ class VpnRatingSqlModel(BaseModelSql):
     )
 
     user_id: Mapped[int] = mapped_column(
-        ForeignKey("users.user_id"),
+        ForeignKey("users.telegram_user_id"),
         nullable=False,
         index=True,
     )
