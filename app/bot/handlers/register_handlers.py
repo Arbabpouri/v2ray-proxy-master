@@ -7,13 +7,15 @@ from app.bot.handlers.admin import dashboard as admin_dashboard
 from app.bot.keyboards import admin_panel as admin_panel_keyboards
 from app.bot.keyboards import user_panel as user_panel_keyboards
 from app.bot.handlers.client import dashboard as user_dashboard
+from app.bot.handlers.client import vpn as vpn_handlers
 from app.bot.handlers.admin import (
     admin_management,
     user_management,
     broadcast_message_panel,
     channel_management,
     settings_management,
-    bot_stats
+    bot_stats,
+    vpn_managment
 )
 
 from app.bot.handlers.channels import join_left_checker
@@ -55,7 +57,19 @@ def register_all_handlers() -> None:
                     admin_panel_keyboards.BackToBroadcastPanelKeyboard.Texts.BACK_TO_BROADCAST_PANEL,
                     admin_panel_keyboards.BackToChannelManagementKeyboard.Texts.BACK_TO_CHANNEL_MANAGEMENT,
                     admin_panel_keyboards.BackToUserManagementKeyboard.Texts.BACK_TO_USER_MANAGEMENT,
+                    admin_panel_keyboards.BackToVpnManagmentKeyboard.Texts.BACK_TO_VPN_MANAGEMENT,
                 ]
+            )
+        ),
+    )
+    
+    bot.add_event_handler(
+        callback=back_handlers.back_from_change_operator, 
+        event=events.CallbackQuery(
+            func=lambda e: set_filter(
+                e,
+                data_parsers=user_panel_keyboards.ChangeOpratorKeyboard.parse_data,
+                actions=user_panel_keyboards.ChangeOpratorKeyboard.Actions.BACK,
             )
         ),
     )
@@ -314,6 +328,95 @@ def register_all_handlers() -> None:
         )
     )
     
+    bot.add_event_handler(
+        callback=vpn_managment.vpn_management,
+        event=events.NewMessage(
+            incoming=True,
+            func=lambda e: set_filter(
+                e,
+                is_admin=True,
+                buttons_texts=[
+                    admin_panel_keyboards.VpnManagmentKeyboard.Texts.ADD,
+                    admin_panel_keyboards.VpnManagmentKeyboard.Texts.VIEW,
+                    admin_panel_keyboards.VpnManagmentKeyboard.Texts.REMOVE
+                ]
+            )
+        )
+    )
+    
+    bot.add_event_handler(
+        callback=vpn_managment.del_view_admin,
+        event=events.NewMessage(
+            incoming=True,
+            func=lambda e: set_filter(
+                e,
+                is_admin=True,
+                in_states=[
+                    States.GET_VPN_ID_FOR_DELETE.value,
+                    States.GET_VPN_ID_FOR_VIEW.value,
+                ],
+            )
+        )
+    )
+    
+    bot.add_event_handler(
+        callback=vpn_managment.delete_vpn,
+        event=events.NewMessage(
+            incoming=True,
+            func=lambda e: set_filter(
+                e,
+                is_admin=True,
+                data_parsers=admin_panel_keyboards.DeleteVpnKeyboard.parse_data,
+                actions=[
+                    admin_panel_keyboards.DeleteVpnKeyboard.Actions.YES,
+                    admin_panel_keyboards.DeleteVpnKeyboard.Actions.NO,
+                ],
+            )
+        )
+    )
+    
+    bot.add_event_handler(
+        callback=vpn_managment.get_operator_for_add_vpn,
+        event=events.NewMessage(
+            incoming=True,
+            func=lambda e: set_filter(
+                e,
+                is_admin=True,
+                in_states=[
+                    States.GET_VPN_OPERATOR_FOR_ADD.value,
+                ]
+            )
+        )
+    )
+    
+    bot.add_event_handler(
+        callback=vpn_managment.get_vpn_type_for_add_vpn,
+        event=events.NewMessage(
+            incoming=True,
+            func=lambda e: set_filter(
+                e,
+                is_admin=True,
+                in_states=[
+                    States.GET_VPN_TYPE_FOR_ADD.value,
+                ]
+            )
+        )
+    )
+    
+    bot.add_event_handler(
+        callback=vpn_managment.get_vpn_for_add_vpn,
+        event=events.NewMessage(
+            incoming=True,
+            func=lambda e: set_filter(
+                e,
+                is_admin=True,
+                in_states=[
+                    States.GET_VPN_FOR_ADD.value,
+                ]
+            )
+        )
+    )
+    
     
     # endregion
 
@@ -332,9 +435,9 @@ def register_all_handlers() -> None:
             )
         )
     )
-    
+
     bot.add_event_handler(
-        callback=user_dashboard.get_vpn, 
+        callback=vpn_handlers.get_vpn, 
         event=events.NewMessage(
             incoming=True, 
             func=lambda e: set_filter(
@@ -343,6 +446,31 @@ def register_all_handlers() -> None:
                     user_panel_keyboards.UserPanelKeyboard.Texts.GET_PROXY,
                     user_panel_keyboards.UserPanelKeyboard.Texts.GET_V2RAY,
                     user_panel_keyboards.UserPanelKeyboard.Texts.GET_NAPSTERNET,
+                ]
+            )
+        )
+    )
+    
+    bot.add_event_handler(
+        callback=vpn_handlers.get_vpn, 
+        event=events.CallbackQuery(
+            func=lambda e: set_filter(
+                e,
+                data_parsers=user_panel_keyboards.VpnServiceActionsKeyboard.parse_data,
+                actions=user_panel_keyboards.VpnServiceActionsKeyboard.Actions.NEXT_SERVICE,
+            )
+        )
+    )
+    
+    bot.add_event_handler(
+        callback=vpn_handlers.vpn_react, 
+        event=events.CallbackQuery(
+            func=lambda e: set_filter(
+                e,
+                data_parsers=user_panel_keyboards.VpnServiceActionsKeyboard.parse_data,
+                actions=[
+                    user_panel_keyboards.VpnServiceActionsKeyboard.Actions.ACTIVATE,
+                    user_panel_keyboards.VpnServiceActionsKeyboard.Actions.DEACTIVATE,
                 ]
             )
         )
