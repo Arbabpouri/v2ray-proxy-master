@@ -278,6 +278,8 @@ class BackToVpnManagmentKeyboard(KeyboardTextBase):
 
 class DeleteVpnKeyboard(KeyboardCallbackBase):
     
+    prefix: str = "delvpn"
+    
     class Actions:
         YES: str = "yes"
         NO: str = "no"
