@@ -117,7 +117,7 @@ async def del_view_admin(event: Message) -> None:
                 message = _(Messages.INVALID_VPN_ID)
                 return
             
-            await user_service.delete_user(
+            await user_service.delete_user_cache(
                 telegram_user_id=event.sender_id
             )
             
@@ -137,7 +137,8 @@ async def del_view_admin(event: Message) -> None:
             message = get_vpn
             buttons = VpnManagmentKeyboard.buttons()
             
-            delete_button = DeleteVpnKeyboard.buttons(vpn_id=vpn_id)
+            if user_cache.state == States.GET_VPN_ID_FOR_DELETE.value:
+                delete_button = DeleteVpnKeyboard.buttons(vpn_id=vpn_id)
 
         except Exception as e:
             await user_service.delete_user_cache(telegram_user_id=event.sender_id)
@@ -173,7 +174,6 @@ async def delete_vpn(event: events.CallbackQuery.Event) -> None:
             await user_service.delete_user_cache(
                 telegram_user_id=event.sender_id
             )
-            await event.delete()
             
             parsed = DeleteVpnKeyboard.parse_data(event.data)
             if not parsed:
@@ -210,9 +210,8 @@ async def delete_vpn(event: events.CallbackQuery.Event) -> None:
             message = _(Messages.ERROR_IN_PROCESSING)
         finally:
             
-            await bot.send_message(
-                entity=event.chat_id,
-                message=message,
+            await event.edit(
+                message,
                 buttons=buttons,
             )
             
@@ -237,7 +236,7 @@ async def get_operator_for_add_vpn(event: Message) -> None:
             await user_service.set_user_cache(
                 telegram_user_id=event.sender_id,
                 state=States.GET_VPN_TYPE_FOR_ADD.value,
-                vpn_operator_name=operator.name
+                operator_name=operator.name
             )
             
             message = _("🆗 Please select vpn type.")
@@ -284,7 +283,7 @@ async def get_vpn_type_for_add_vpn(event: Message) -> None:
                 telegram_user_id=event.sender_id,
                 state=States.GET_VPN_FOR_ADD.value,
                 operator_name=user_cache.operator_name,
-                vpn_operator_name=vpn_type.name
+                vpn_type_name=vpn_type.name
             )
             
             message = _("🆗 Please select vpn type.")
