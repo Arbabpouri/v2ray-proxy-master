@@ -120,10 +120,19 @@ class _UserService(DbServiceBase):
     async def get_user_cache(self, telegram_user_id: int) -> UserCacheDomain | None:
         return await self._cache_repo.get(identifier=int(telegram_user_id))
         
-    async def set_user_cache(self, telegram_user_id: int, state: int, target: int | str | None = None) -> UserCacheDomain | None:
+    async def set_user_cache(
+        self, 
+        telegram_user_id: int,
+        state: int,
+        target: int | str | None = None,
+        operator_name: Optional[str] = None,
+        vpn_type_name: Optional[str] = None
+    ) -> UserCacheDomain | None:
         data = UserCacheDomain(
             state=int(state),
             target=target,
+            operator_name=operator_name,
+            vpn_type_name=vpn_type_name,
         )
         return await self._cache_repo.set(identifier=int(telegram_user_id), obj=data)
     
