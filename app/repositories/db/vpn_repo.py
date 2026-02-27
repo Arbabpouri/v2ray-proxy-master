@@ -5,7 +5,7 @@ from sqlalchemy.sql import func
 from app.repositories.db.base import SqlRepoBase, MongoRepoBase
 from app.schemas.vpn import VpnModelDomain
 from app.infrastructure.db.models.sql.vpn import VpnSqlModel
-from app.infrastructure.db.models.enum import VpnTypeEnum, OpratorsEnum
+from app.infrastructure.db.models.enum import VpnTypeEnum, OperatorsEnum
 
 
 class VpnRepoBase(abc.ABC):
@@ -13,7 +13,7 @@ class VpnRepoBase(abc.ABC):
     domain: VpnModelDomain = VpnModelDomain
     
     @abc.abstractmethod
-    async def get_random_vpn(self, vpn_type: VpnTypeEnum, operator: OpratorsEnum) -> VpnModelDomain | None:
+    async def get_random_vpn(self, vpn_type: VpnTypeEnum, operator: OperatorsEnum) -> VpnModelDomain | None:
         pass
     
     @abc.abstractmethod
@@ -28,7 +28,7 @@ class VpnSqlRepo(SqlRepoBase[VpnModelDomain, VpnSqlModel], VpnRepoBase):
     def __init__(self):
         super().__init__()
     
-    async def get_random_vpn(self, vpn_type: VpnTypeEnum, operator: OpratorsEnum) -> VpnModelDomain | None:
+    async def get_random_vpn(self, vpn_type: VpnTypeEnum, operator: OperatorsEnum) -> VpnModelDomain | None:
         async with self._get_conn() as session:
             count_stmt = (
                 select(func.count()).
