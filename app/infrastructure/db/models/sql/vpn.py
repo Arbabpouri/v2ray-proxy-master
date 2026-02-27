@@ -5,7 +5,7 @@ from sqlalchemy import DateTime, BigInteger, ForeignKey, UniqueConstraint
 from sqlalchemy.sql import func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.infrastructure.db.sql import BaseModelSql
-from app.infrastructure.db.models.enum import VpnTypeEnum, OpratorsEnum
+from app.infrastructure.db.models.enum import VpnTypeEnum, OperatorsEnum
 
 
 class VpnSqlModel(BaseModelSql):
@@ -17,8 +17,8 @@ class VpnSqlModel(BaseModelSql):
         index=True,
     )
     
-    oprator: Mapped[OpratorsEnum] = mapped_column(
-        EnumType(OpratorsEnum),
+    oprator: Mapped[OperatorsEnum] = mapped_column(
+        EnumType(OperatorsEnum),
         nullable=False,
         index=True
     )
