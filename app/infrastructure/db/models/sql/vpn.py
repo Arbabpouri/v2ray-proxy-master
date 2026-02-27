@@ -12,7 +12,7 @@ class VpnSqlModel(BaseModelSql):
     __tablename__ = "vpns"
 
     vpn_type: Mapped[VpnTypeEnum] = mapped_column(
-        EnumType(VpnTypeEnum, name="vpn_type_enum"),
+        EnumType(VpnTypeEnum, name="vpn_type"),
         nullable=False,
         index=True,
     )
