@@ -34,7 +34,7 @@ class VpnSqlRepo(SqlRepoBase[VpnModelDomain, VpnSqlModel], VpnRepoBase):
                 select(func.count()).
                 select_from(self.model).
                 where(self.model.vpn_type == vpn_type).
-                where(self.model.oprator == operator)
+                where(self.model.operator == operator)
             )
             total = await session.scalar(count_stmt)
             
@@ -46,7 +46,7 @@ class VpnSqlRepo(SqlRepoBase[VpnModelDomain, VpnSqlModel], VpnRepoBase):
             stmt = (
                 select(self.model).
                 where(self.model.vpn_type == vpn_type).
-                where(self.model.oprator == operator).
+                where(self.model.operator == operator).
                 offset(offset).
                 limit(1)
             )
