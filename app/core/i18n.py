@@ -45,7 +45,7 @@ async def async_translate(language: Optional[str] = None, user_id: Optional[int]
     
     lang = None
 
-    if lang and lang in settings.languages:
+    if language and language in settings.languages:
         lang = language
     else:
         
